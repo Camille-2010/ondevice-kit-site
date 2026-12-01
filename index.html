@@ -273,18 +273,21 @@
           <li>LLM 边生成边播，首句先响</li>
           <li>音素词典与文本语言不匹配时，切换到能读的引擎并说明原因</li>
           <li>云端走 OpenAI 兼容接口，音色与语速 0.25–4 可调</li>
+          <li>相同文本再合成直接复用上次结果，可一键存进系统下载目录</li>
         </ul></div></article>
 
       <article class="wcard" style="color:#f59e0b">
         <div class="w-ico i3d"><img src="assets/icons3d/asr.png" alt="" loading="lazy"></div>
         <h4>语音克隆</h4>
-        <p>用一段参考音频克隆音色，或用固定音色朗读文字，两种模式都标注清楚。</p>
+        <p>参考音频克隆音色，云端与端侧 ONNX 两条链路都跑通；固定音色朗读如实标注，不冒认真克隆。</p>
         <div class="w-tech"><span class="w-tech-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>技术路线</span><span class="tech"><b>GPT-SoVITS ONNX</b></span><span class="tech"><b>BERT 语义</b></span><span class="tech"><b>GPT 自回归</b></span><span class="tech"><b>SoVITS 声学</b></span><span class="tech"><b>角色包</b></span></div>
         <div class="cap-more"><ul>
-          <li>云端模式为真·克隆：服务端参考音频路径 + 参考文本</li>
-          <li>本地模式如实标注为「固定音色朗读，不是真克隆」</li>
+          <li>云端一条链路：服务端参考音频路径 + 参考文本，真·克隆</li>
+          <li>端侧一条独立链路：BERT + GPT + SoVITS 五个 ONNX 模型本机离线合成</li>
+          <li>端侧音色按角色包管理，共享 BERT 只下载一次，音色可下载或本地导入</li>
+          <li>固定音色朗读模式如实标注「不是真克隆」，不冒充</li>
+          <li>相同文本同语速再合成直接复用上次结果，可一键存到系统下载目录</li>
           <li>建议参考音频 5–15 秒、安静环境、单人连续说话</li>
-          <li>可保存为角色包，复用于后续合成</li>
         </ul></div></article>
 
       <article class="wcard" style="color:#10b981">
@@ -297,6 +300,7 @@
           <li>另提供「跨音色重读」形态，用 GPT-SoVITS 重新念一遍</li>
           <li>端侧 ONNX 链路已跑通，内容向量 + 基频提取 + 模型推理 + 声码器</li>
           <li>变调范围与拼接连续性受机型影响，实际效果以真机为准</li>
+          <li>相同输入复用上次转换结果，可一键下载，失败有明确弹窗提示</li>
         </ul></div></article>
     </div>
 
@@ -383,6 +387,8 @@
           <li>模型级能力标注：看图 / 深度思考 / 纯文本</li>
           <li>额度标签分三类：限额内免费、新用户福利、需解决网络</li>
           <li>切换模型保留历史上下文，按引擎分配字符预算</li>
+          <li>使用统计本机自动记账：今日 / 累计调用数、成功率、耗时与 token，只记计数不记对话内容</li>
+          <li>登录后统计跨设备汇总，多设备按最大值合并不重复计数，可导出报告</li>
         </ul></div></article>
 
       <article class="wcard" style="color:#64748b">
@@ -435,7 +441,7 @@
 <path d="M7.5 12L10.5 15L16.5 9M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg></div>
         <h4>消息与使用说明</h4>
-        <p>推送落到应用内消息页，新手引导用 22 张图文卡片把每件事讲清楚。</p>
+        <p>推送落到应用内消息页，随时可查的 22 张使用说明卡把每件事讲清楚。</p>
         <div class="w-tech"><span class="w-tech-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>技术路线</span><span class="tech"><b>JPush</b></span><span class="tech"><b>原生缓冲</b></span><span class="tech"><b>通知详情页</b></span><span class="tech"><b>22 张图文卡</b></span><span class="tech"><b>无红点</b></span></div>
         <div class="cap-more"><ul>
           <li>每条到达的推送由原生缓冲，启动、回前台、进入消息页时统一收拢</li>
@@ -443,6 +449,7 @@
           <li>通知卡可点开看完整正文、到达时间与推送附带参数</li>
           <li>顶部置顶「使用说明」入口，22 张图文卡按功能分组，逐张可展开细看</li>
           <li>不做未读红点，新消息按时间排在最前</li>
+          <li>设置页记录你用过的每个版本与首次使用日期，旧版本从新到旧排列</li>
         </ul></div></article>
     </div>
 
