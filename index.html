@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://github.com https://ghproxy.net https://ghfast.top https://gh-proxy.com https://hub.gitmirror.com https://gh.llkk.cc https://release-assets.githubusercontent.com https://objects.githubusercontent.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OnDevice Kit — 装在手机里的 AI 工作台 | Android 端侧 AI 工具箱</title>
+<title>OnDevice Kit — 装进手机里的 AI 工具箱</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="assets/icons3d/app-icon.png">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -24,15 +24,15 @@
 <!-- ============ 社交分享 ============ -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OnDevice Kit">
-<meta property="og:title" content="OnDevice Kit — 装在手机里的 AI 工作台">
-<meta property="og:description" content="对话、看图、画图、配音、变声、联网搜索、替你操作手机。七类能力默认在本地推理，均可切到云端。基于 PocketPal AI 二次开发。">
+<meta property="og:title" content="OnDevice Kit — 装进手机里的 AI 工具箱">
+<meta property="og:description" content="对话、看图、画图、配音、变声、联网搜索、Linux 沙箱（实验性）。七类能力默认在本地推理，均可切到云端。基于 PocketPal AI 二次开发。">
 <meta property="og:image" content="https://ondevkit-10h3s3oe.maozi.io/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="OnDevice Kit — 装在手机里的 AI 工作台">
+<meta property="og:image:alt" content="OnDevice Kit — 装进手机里的 AI 工具箱">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="OnDevice Kit — 装在手机里的 AI 工作台">
+<meta name="twitter:title" content="OnDevice Kit — 装进手机里的 AI 工具箱">
 <meta name="twitter:description" content="开源的 Android 端侧 AI 工具箱，七类能力默认本地推理。">
 <meta name="twitter:image" content="https://ondevkit-10h3s3oe.maozi.io/assets/og-cover.jpg">
 <meta name="theme-color" content="#080b14">
@@ -56,12 +56,12 @@
   "isBasedOn": { "@type": "SoftwareApplication", "name": "PocketPal AI", "url": "https://github.com/a-ghorbani/pocketpal-ai" },
   "featureList": [
     "本地 GGUF 大模型对话（流式输出、工具调用、Agent 循环）",
-    "多模态图像识别与实时视频理解",
+    "多模态图像识别",
     "端侧文生图（stable-diffusion.cpp）",
     "语音合成与端侧语音克隆（GPT-SoVITS ONNX）",
     "音色转换与图像超分增强（ONNX Runtime）",
     "联网搜索与网页读取工具",
-    "手机操作 Agent（无障碍服务驱动）",
+    "手机操作 Agent（无障碍服务驱动，实验性）",
     "Linux 用户态沙箱（PRoot）",
     "多引擎路由与工具系统"
   ],
@@ -123,12 +123,12 @@
       <a href="#deep">实现</a>
       <a href="#about">关于</a>
     </div>
+    <a class="nav-cta" href="#get">获取
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    </a>
     <button class="nav-burger" id="navBurger" aria-label="打开菜单" aria-expanded="false" aria-controls="navSheet">
       <span></span><span></span><span></span>
     </button>
-    <a class="nav-cta" href="#get">获取体验
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
-    </a>
   </div>
 </nav>
 
@@ -140,7 +140,7 @@
     <a href="#agents">智能体</a>
     <a href="#deep">功能背后的实现</a>
     <a href="#about">项目信息</a>
-    <a href="#get">获取体验</a>
+    <a href="#get">获取</a>
   </div>
 </div>
 
@@ -148,17 +148,16 @@
 <header class="hero">
   <div class="wrap hero-grid">
     <div>
-      <div class="hero-badge"><span class="pulse"></span>端侧运行 · <b>本地与云端随时切换</b></div>
-      <h1>装在手机里的<br><span class="grad">AI 工作台</span></h1>
+      <div class="hero-badge"><span class="pulse"></span>端侧优先 · <b>本地与云端自由切换</b></div>
+      <h1>装进手机里的<br><span class="grad">AI 工具箱</span></h1>
       <p class="hero-sub">
-        对话、看图、画图、配音、变声、联网搜索、替你操作手机 —— 七类创作能力，
-        外加工具系统与多引擎路由。本地跑得动的在本地跑，
-        需要更大算力的切到云端。
+        对话、看图、画图、配音、变声、联网搜索、Linux 沙箱（实验性） —— 七类创作能力，
+        外加工具系统与多引擎路由。
       </p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#get">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
-          立即体验
+        <a class="btn btn-primary" id="apkDownload" href="https://github.com/Camille-2010/OnDevice-Kit/releases/download/v1.20.1-202/OnDeviceKit-v1.20.1-202-release.apk" download="OnDeviceKit-v1.20.1-202-release.apk">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>
+          点击下载
         </a>
         <a class="btn btn-ghost" href="#capabilities">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg>
@@ -188,13 +187,12 @@
   <div class="wrap">
     <div class="sec-head reveal">
       <div class="eyebrow">能力全景</div>
-      <h2>二十二项功能，四个层次</h2>
-      <p>按创作、智能、生态、底座四层组织。点击任意卡片展开细节，
-         卡片下方标注了各自的技术路线。</p>
+      <h2>二十项功能，三个层次</h2>
+      <p>点击任意卡片展开细节，卡片下方标注了各自的技术路线。</p>
     </div>
 
     <!-- 创作 -->
-    <div class="group-head reveal"><h4>创作</h4> <span class="w-flag exp">本地非真克隆</span><span>七类内容生产能力</span><i>点击展开</i></div>
+    <div class="group-head reveal"><h4>创作</h4><span class="w-flag exp">本地非真克隆</span><span>内容生产能力</span><i>点击展开卡片看细节</i></div>
     <div class="wall reveal">
       <article class="wcard" style="color:#3b82f6">
         <div class="w-ico i3d"><img src="assets/icons3d/chat.png" alt="" loading="lazy"></div>
@@ -219,22 +217,6 @@
           <li>图片入口统一限边 768px，配合 image_max_tokens 封顶</li>
           <li>投影模型单独导入绑定，可查看 21 项 GGUF 元数据</li>
           <li>多模态任务看门狗按媒体数量分级放宽，避免误杀</li>
-        </ul></div></article>
-
-      <article class="wcard" style="color:#fb7185">
-        <div class="w-ico i3d"><svg viewBox="0 0 24 24" fill="none">
-<path d="M22 8.93137C22 8.32555 22 8.02265 21.8802 7.88238C21.7763 7.76068 21.6203 7.69609 21.4608 7.70865C21.2769 7.72312 21.0627 7.93731 20.6343 8.36569L17 12L20.6343 15.6343C21.0627 16.0627 21.2769 16.2769 21.4608 16.2914C21.6203 16.3039 21.7763 16.2393 21.8802 16.1176C22 15.9774 22 15.6744 22 15.0686V8.93137Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M2 9.8C2 8.11984 2 7.27976 2.32698 6.63803C2.6146 6.07354 3.07354 5.6146 3.63803 5.32698C4.27976 5 5.11984 5 6.8 5H12.2C13.8802 5 14.7202 5 15.362 5.32698C15.9265 5.6146 16.3854 6.07354 16.673 6.63803C17 7.27976 17 8.11984 17 9.8V14.2C17 15.8802 17 16.7202 16.673 17.362C16.3854 17.9265 15.9265 18.3854 15.362 18.673C14.7202 19 13.8802 19 12.2 19H6.8C5.11984 19 4.27976 19 3.63803 18.673C3.07354 18.3854 2.6146 17.9265 2.32698 17.362C2 16.7202 2 15.8802 2 14.2V9.8Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
-</div>
-        <h4>实时视频理解</h4>
-        <p>接上摄像头，模型持续回答画面里正在发生什么，不是一次性拍照。</p>
-        <div class="w-tech"><span class="w-tech-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>技术路线</span><span class="tech"><b>摄像头抓帧</b></span><span class="tech"><b>多模态推理</b></span><span class="tech"><b>帧间隔可调</b></span><span class="tech"><b>Video Pal</b></span></div>
-        <div class="cap-more"><ul>
-          <li>视觉 Pal 与摄像头结合，定时抓帧送入多模态模型</li>
-          <li>可切换前后摄像头，抓帧间隔可调</li>
-          <li>响应以独立气泡流式呈现，默认提示词「What do you see?」</li>
-          <li>有视频能力的角色由能力标记判定，自动出现在角色列表</li>
         </ul></div></article>
 
       <article class="wcard" style="color:#06b6d4">
@@ -263,7 +245,7 @@
         </ul></div></article>
 
       <article class="wcard" style="color:#8b5cf6">
-        <div class="w-ico i3d"><img src="assets/icons3d/tts.png" alt="" loading="lazy"></div>
+        <div class="w-ico i3d"><img class="tts-ico" src="assets/icons3d/tts.png" alt="" loading="lazy"></div>
         <h4>语音合成</h4>
         <p>三个神经引擎加系统引擎，多音色、流式播放、可静音合成供变声取中间音。</p>
         <div class="w-tech"><span class="w-tech-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>技术路线</span><span class="tech"><b>react-native-speech</b></span><span class="tech"><b>Kitten / Kokoro</b></span><span class="tech"><b>Supertonic</b></span><span class="tech"><b>中文 G2P</b></span><span class="tech"><b>流式合成</b></span></div>
@@ -305,7 +287,7 @@
     </div>
 
     <!-- 智能 -->
-    <div class="group-head reveal"><h4>智能</h4><span>工具、搜索与手机操控</span><i>点击展开</i></div>
+    <div class="group-head reveal"><h4>智能</h4><span>工具、搜索、推理调度与自动化</span><i>点击展开</i></div>
     <div class="wall reveal">
       <article class="wcard" style="color:#a855f7">
         <div class="w-ico i3d"><svg viewBox="0 0 24 24" fill="none">
@@ -345,7 +327,7 @@
 <path d="M7 11.6667H3.83333C3.36662 11.6667 3.13327 11.6667 2.95501 11.7575C2.79821 11.8374 2.67072 11.9649 2.59083 12.1217C2.5 12.2999 2.5 12.5333 2.5 13V16.1667C2.5 16.6334 2.5 16.8667 2.59083 17.045C2.67072 17.2018 2.79821 17.3293 2.95501 17.4092C3.13327 17.5 3.36662 17.5 3.83333 17.5H7C7.46671 17.5 7.70007 17.5 7.87833 17.4092C8.03513 17.3293 8.16261 17.2018 8.24251 17.045C8.33333 16.8667 8.33333 16.6334 8.33333 16.1667V13C8.33333 12.5333 8.33333 12.2999 8.24251 12.1217C8.16261 11.9649 8.03513 11.8374 7.87833 11.7575C7.70007 11.6667 7.46671 11.6667 7 11.6667Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 </div>
-        <h4>手机操作 Agent</h4>
+        <h4>手机操作 Agent<span class="w-flag exp">实验性</span></h4>
         <p>说一句话，手机自动点按、滑动、输入、启动应用。四层模型通道自动降级。</p>
         <div class="w-tech"><span class="w-tech-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>技术路线</span><span class="tech"><b>无障碍服务</b></span><span class="tech"><b>控件树解析</b></span><span class="tech"><b>坐标吸附</b></span><span class="tech"><b>4 层降级</b></span><span class="tech"><b>三重门禁</b></span></div>
         <div class="cap-more"><ul>
@@ -371,10 +353,55 @@
           <li>沙箱就绪才给模型 shell 动作，不给就不空许诺</li>
           <li>实测通过：python3 安装运行、网络出访</li>
         </ul></div></article>
+
+      <article class="wcard" style="color:#f472b6">
+        <div class="w-ico i3d"><svg viewBox="0 0 24 24" fill="none">
+<path d="M17.7453 16C18.5362 14.8661 19 13.4872 19 12C19 11.4851 18.9444 10.9832 18.8389 10.5M6.25469 16C5.46381 14.8662 5 13.4872 5 12C5 8.13401 8.13401 5 12 5C12.4221 5 12.8355 5.03737 13.2371 5.10897M16.4999 7.5L11.9999 12M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12ZM13 12C13 12.5523 12.5523 13 12 13C11.4477 13 11 12.5523 11 12C11 11.4477 11.4477 11 12 11C12.5523 11 13 11.4477 13 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</div>
+        <h4>设备档位判定</h4>
+        <p>按 SoC 与内存查表定档，自动决定推荐模型、GPU 层数与量化策略。</p>
+        <div class="w-tech"><span class="w-tech-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>技术路线</span><span class="tech"><b>SoC 型号查表</b></span><span class="tech"><b>RAM 5 档</b></span><span class="tech"><b>CPU 特征兜底</b></span><span class="tech"><b>规则可更新</b></span></div>
+        <div class="cap-more"><ul>
+          <li>规则引擎读系统 SoC 型号、硬件代号、CPU 指令集与频率</li>
+          <li>内存分五档，与 SoC 分档交叉查矩阵得档位</li>
+          <li>高通、联发科、三星、Tensor 各有专属映射表</li>
+          <li>认不出时按 CPU 特征兜底，绝不猜</li>
+          <li>规则可在线更新，也可完全离线内置运行</li>
+        </ul></div></article>
+
+      <article class="wcard" style="color:#a3e635">
+        <div class="w-ico i3d"><svg viewBox="0 0 24 24" fill="none">
+<path d="M9 2V4M15 2V4M9 20V22M15 20V22M20 9H22M20 14H22M2 9H4M2 14H4M8.8 20H15.2C16.8802 20 17.7202 20 18.362 19.673C18.9265 19.3854 19.3854 18.9265 19.673 18.362C20 17.7202 20 16.8802 20 15.2V8.8C20 7.11984 20 6.27976 19.673 5.63803C19.3854 5.07354 18.9265 4.6146 18.362 4.32698C17.7202 4 16.8802 4 15.2 4H8.8C7.11984 4 6.27976 4 5.63803 4.32698C5.07354 4.6146 4.6146 5.07354 4.32698 5.63803C4 6.27976 4 7.11984 4 8.8V15.2C4 16.8802 4 17.7202 4.32698 18.362C4.6146 18.9265 5.07354 19.3854 5.63803 19.673C6.27976 20 7.11984 20 8.8 20ZM10.6 15H13.4C13.9601 15 14.2401 15 14.454 14.891C14.6422 14.7951 14.7951 14.6422 14.891 14.454C15 14.2401 15 13.9601 15 13.4V10.6C15 10.0399 15 9.75992 14.891 9.54601C14.7951 9.35785 14.6422 9.20487 14.454 9.10899C14.2401 9 13.9601 9 13.4 9H10.6C10.0399 9 9.75992 9 9.54601 9.10899C9.35785 9.20487 9.20487 9.35785 9.10899 9.54601C9 9.75992 9 10.0399 9 10.6V13.4C9 13.9601 9 14.2401 9.10899 14.454C9.20487 14.6422 9.35785 14.7951 9.54601 14.891C9.75992 15 10.0399 15 10.6 15Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</div>
+        <h4>端侧推理引擎</h4>
+        <p>llama.cpp 跑大模型与视觉，ONNX Runtime 跑语音与图像，stable-diffusion.cpp 与 MNN 跑文生图，四条链路按机型选。</p>
+        <div class="w-tech"><span class="w-tech-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>技术路线</span><span class="tech"><b>llama.cpp</b></span><span class="tech"><b>ONNX Runtime</b></span><span class="tech"><b>sd.cpp</b></span><span class="tech"><b>MNN / OpenCL</b></span><span class="tech"><b>推测解码</b></span><span class="tech"><b>自动卸载</b></span></div>
+        <div class="cap-more"><ul>
+          <li>硬件层抽象为 CPU 兜底、GPU 加速、NPU 探测，后端缺失自动降级</li>
+          <li>支持推测解码：草稿模型先出 token 再由主模型批量验证</li>
+          <li>Flash Attention 三档，KV 缓存类型八种可选</li>
+          <li>全局卸载与加载：退后台释放已加载模型，回前台按需恢复</li>
+          <li>后台释放延迟 30 秒，避免开相册选图时反复重载</li>
+        </ul></div></article>
+
+      <article class="wcard" style="color:#facc15">
+        <div class="w-ico i3d"><img src="assets/icons3d/diskinfer.png" alt="" loading="lazy"></div>
+        <h4>磁盘推理</h4>
+        <p>权重常驻磁盘、按张量随用随读，让内存装不下的大模型也能在手机上跑起来。实验能力，可用状态如实标注。</p>
+        <div class="w-tech"><span class="w-tech-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>技术路线</span><span class="tech"><b>llama.cpp no_alloc</b></span><span class="tech"><b>ggml 张量回调</b></span><span class="tech"><b>pread + arena</b></span><span class="tech"><b>LRU 换出</b></span><span class="tech"><b>原生 TurboModule</b></span></div>
+        <div class="cap-more"><ul>
+          <li>基于上游 diskinfer-android 的 llama-completion，封装成原生 TurboModule</li>
+          <li>权重留在磁盘，按张量 pread 进固定 arena，不常驻的块用 LRU 换出</li>
+          <li>可选本地 GGUF 文件、按 CPU 核数调线程，生成过程随时可取消</li>
+          <li>进度、token 与日志通过事件流回传，界面里能看实时状态</li>
+          <li>引擎二进制或真实文件路径缺失时回退演示模式，不假装可用</li>
+        </ul></div></article>
     </div>
 
     <!-- 生态 -->
-    <div class="group-head reveal"><h4>生态</h4><span>接入外部能力与服务</span><i>点击展开</i></div>
+    <div class="group-head reveal"><h4>生态</h4><span>外部接入、账号同步与模型管理</span><i>点击展开</i></div>
     <div class="wall reveal">
       <article class="wcard" style="color:#818cf8">
         <div class="w-ico i3d"><img src="assets/icons3d/modeldock.png" alt="" loading="lazy"></div>
@@ -396,8 +423,8 @@
 <path d="M6.5 19C4.01472 19 2 16.9853 2 14.5C2 12.1564 3.79151 10.2313 6.07974 10.0194C6.54781 7.17213 9.02024 5 12 5C14.9798 5 17.4522 7.17213 17.9203 10.0194C20.2085 10.2313 22 12.1564 22 14.5C22 16.9853 19.9853 19 17.5 19C13.1102 19 10.3433 19 6.5 19Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 </div>
-        <h4>自建服务器</h4>
-        <p>接入你自己部署的推理服务，密钥同样只存本机。</p>
+        <h4>外部服务器</h4>
+        <p>可调用自己或别人部署的推理服务，密钥同样只存本机。</p>
         <div class="w-tech"><span class="w-tech-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>技术路线</span><span class="tech"><b>OpenAI 兼容</b></span><span class="tech"><b>能力自动探测</b></span><span class="tech"><b>多服并存</b></span><span class="tech"><b>60s 节流</b></span></div>
         <div class="cap-more"><ul>
           <li>支持多个服务器并存，各自独立的 API Key</li>
@@ -436,26 +463,6 @@
           <li>原生模块探测放在加载 SDK 之前，旧安装包也不会因此启动崩溃</li>
         </ul></div></article>
 
-      <article class="wcard" style="color:#c084fc">
-        <div class="w-ico i3d"><svg viewBox="0 0 24 24" fill="none">
-<path d="M7.5 12L10.5 15L16.5 9M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-</svg></div>
-        <h4>消息与使用说明</h4>
-        <p>推送落到应用内消息页，随时可查的 22 张使用说明卡把每件事讲清楚。</p>
-        <div class="w-tech"><span class="w-tech-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>技术路线</span><span class="tech"><b>JPush</b></span><span class="tech"><b>原生缓冲</b></span><span class="tech"><b>通知详情页</b></span><span class="tech"><b>22 张图文卡</b></span><span class="tech"><b>无红点</b></span></div>
-        <div class="cap-more"><ul>
-          <li>每条到达的推送由原生缓冲，启动、回前台、进入消息页时统一收拢</li>
-          <li>应用内消息页是主通道，不主动申请系统通知权限也能收到</li>
-          <li>通知卡可点开看完整正文、到达时间与推送附带参数</li>
-          <li>顶部置顶「使用说明」入口，22 张图文卡按功能分组，逐张可展开细看</li>
-          <li>不做未读红点，新消息按时间排在最前</li>
-          <li>设置页记录你用过的每个版本与首次使用日期，旧版本从新到旧排列</li>
-        </ul></div></article>
-    </div>
-
-    <!-- 底座 -->
-    <div class="group-head reveal"><h4>底座</h4><span>支撑上面所有能力</span><i>点击展开</i></div>
-    <div class="wall reveal">
       <article class="wcard" style="color:#94a3b8">
         <div class="w-ico i3d"><img src="assets/icons3d/models.png" alt="" loading="lazy"></div>
         <h4>模型管理</h4>
@@ -467,38 +474,6 @@
           <li>断点续传、国内优先镜像、失败自动回退源站</li>
           <li>字节级权重校验，磁盘占用真实统计</li>
           <li>Android 支持暂停与恢复下载，冷启动自动恢复任务</li>
-        </ul></div></article>
-
-      <article class="wcard" style="color:#f472b6">
-        <div class="w-ico i3d"><svg viewBox="0 0 24 24" fill="none">
-<path d="M17.7453 16C18.5362 14.8661 19 13.4872 19 12C19 11.4851 18.9444 10.9832 18.8389 10.5M6.25469 16C5.46381 14.8662 5 13.4872 5 12C5 8.13401 8.13401 5 12 5C12.4221 5 12.8355 5.03737 13.2371 5.10897M16.4999 7.5L11.9999 12M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12ZM13 12C13 12.5523 12.5523 13 12 13C11.4477 13 11 12.5523 11 12C11 11.4477 11.4477 11 12 11C12.5523 11 13 11.4477 13 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
-</div>
-        <h4>设备档位判定</h4>
-        <p>按 SoC 与内存查表定档，自动决定推荐模型、GPU 层数与量化策略。</p>
-        <div class="w-tech"><span class="w-tech-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>技术路线</span><span class="tech"><b>SoC 型号查表</b></span><span class="tech"><b>RAM 5 档</b></span><span class="tech"><b>CPU 特征兜底</b></span><span class="tech"><b>规则可更新</b></span></div>
-        <div class="cap-more"><ul>
-          <li>规则引擎读系统 SoC 型号、硬件代号、CPU 指令集与频率</li>
-          <li>内存分五档，与 SoC 分档交叉查矩阵得档位</li>
-          <li>高通、联发科、三星、Tensor 各有专属映射表</li>
-          <li>认不出时按 CPU 特征兜底，绝不猜</li>
-          <li>规则可在线更新，也可完全离线内置运行</li>
-        </ul></div></article>
-
-      <article class="wcard" style="color:#a3e635">
-        <div class="w-ico i3d"><svg viewBox="0 0 24 24" fill="none">
-<path d="M9 2V4M15 2V4M9 20V22M15 20V22M20 9H22M20 14H22M2 9H4M2 14H4M8.8 20H15.2C16.8802 20 17.7202 20 18.362 19.673C18.9265 19.3854 19.3854 18.9265 19.673 18.362C20 17.7202 20 16.8802 20 15.2V8.8C20 7.11984 20 6.27976 19.673 5.63803C19.3854 5.07354 18.9265 4.6146 18.362 4.32698C17.7202 4 16.8802 4 15.2 4H8.8C7.11984 4 6.27976 4 5.63803 4.32698C5.07354 4.6146 4.6146 5.07354 4.32698 5.63803C4 6.27976 4 7.11984 4 8.8V15.2C4 16.8802 4 17.7202 4.32698 18.362C4.6146 18.9265 5.07354 19.3854 5.63803 19.673C6.27976 20 7.11984 20 8.8 20ZM10.6 15H13.4C13.9601 15 14.2401 15 14.454 14.891C14.6422 14.7951 14.7951 14.6422 14.891 14.454C15 14.2401 15 13.9601 15 13.4V10.6C15 10.0399 15 9.75992 14.891 9.54601C14.7951 9.35785 14.6422 9.20487 14.454 9.10899C14.2401 9 13.9601 9 13.4 9H10.6C10.0399 9 9.75992 9 9.54601 9.10899C9.35785 9.20487 9.20487 9.35785 9.10899 9.54601C9 9.75992 9 10.0399 9 10.6V13.4C9 13.9601 9 14.2401 9.10899 14.454C9.20487 14.6422 9.35785 14.7951 9.54601 14.891C9.75992 15 10.0399 15 10.6 15Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
-</div>
-        <h4>端侧推理引擎</h4>
-        <p>llama.cpp 跑大模型与视觉，ONNX Runtime 跑语音与图像，stable-diffusion.cpp 与 MNN 跑文生图，四条链路按机型选。</p>
-        <div class="w-tech"><span class="w-tech-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>技术路线</span><span class="tech"><b>llama.cpp</b></span><span class="tech"><b>ONNX Runtime</b></span><span class="tech"><b>sd.cpp</b></span><span class="tech"><b>MNN / OpenCL</b></span><span class="tech"><b>推测解码</b></span><span class="tech"><b>自动卸载</b></span></div>
-        <div class="cap-more"><ul>
-          <li>硬件层抽象为 CPU 兜底、GPU 加速、NPU 探测，后端缺失自动降级</li>
-          <li>支持推测解码：草稿模型先出 token 再由主模型批量验证</li>
-          <li>Flash Attention 三档，KV 缓存类型八种可选</li>
-          <li>全局卸载与加载：退后台释放已加载模型，回前台按需恢复</li>
-          <li>后台释放延迟 30 秒，避免开相册选图时反复重载</li>
         </ul></div></article>
 
       <article class="wcard" style="color:#fb923c">
@@ -516,20 +491,12 @@
           <li>读网页有白名单与来源标记，防间接提示注入</li>
           <li>root 检测只记录不拦截，不误伤发烧友</li>
         </ul></div></article>
-
-      <article class="wcard" style="color:#facc15">
-        <div class="w-ico i3d"><img src="assets/icons3d/diskinfer.png" alt="" loading="lazy"></div>
-        <h4>磁盘推理</h4>
-        <p>权重常驻磁盘、按张量随用随读，让内存装不下的大模型也能在手机上跑起来。实验能力，可用状态如实标注。</p>
-        <div class="w-tech"><span class="w-tech-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>技术路线</span><span class="tech"><b>llama.cpp no_alloc</b></span><span class="tech"><b>ggml 张量回调</b></span><span class="tech"><b>pread + arena</b></span><span class="tech"><b>LRU 换出</b></span><span class="tech"><b>原生 TurboModule</b></span></div>
-        <div class="cap-more"><ul>
-          <li>基于上游 diskinfer-android 的 llama-completion，封装成原生 TurboModule</li>
-          <li>权重留在磁盘，按张量 pread 进固定 arena，不常驻的块用 LRU 换出</li>
-          <li>可选本地 GGUF 文件、按 CPU 核数调线程，生成过程随时可取消</li>
-          <li>进度、token 与日志通过事件流回传，界面里能看实时状态</li>
-          <li>引擎二进制或真实文件路径缺失时回退演示模式，不假装可用</li>
-        </ul></div></article>
     </div>
+
+<button class="wall-more" id="wallMore" type="button" aria-expanded="false" aria-controls="capabilities">
+      <span class="wall-more-label">展开剩余 13 项</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
   </div>
 </section>
 
@@ -537,9 +504,8 @@
 <section class="sec" id="screens">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="eyebrow">真机实拍</div>
-      <h2>真机上的实际界面</h2>
-      <p>以下全部是在真机上运行的截图，未经修饰。切换看看各个功能长什么样。</p>
+      <div class="eyebrow">真机页面</div>
+      <h2>真机截图</h2>
     </div>
 
     <div class="showcase reveal">
@@ -562,16 +528,16 @@
             <span><b>图像识别</b><span>多模态视觉与投影层管理</span></span>
           </button>
           <button data-shot="3">
-            <span class="sl-ico i3d"><img src="assets/icons3d/tts.png" alt=""></span>
-            <span><b>语音合成</b><span>引擎选择与试听</span></span>
+            <span class="sl-ico i3d"><img src="assets/icons3d/imagegen.png" alt=""></span>
+            <span><b>图像生成</b><span>提示词生图，云端与本机</span></span>
           </button>
           <button data-shot="4">
             <span class="sl-ico i3d"><img src="assets/icons3d/voice.png" alt=""></span>
-            <span><b>音色转换</b><span>变调、检索比例与角色包</span></span>
+            <span><b>GPT-SoVITS</b><span>跨音色重读，自建服务</span></span>
           </button>
           <button data-shot="5">
-            <span class="sl-ico i3d"><img src="assets/icons3d/models.png" alt=""></span>
-            <span><b>GPT-SoVITS</b><span>端侧 ONNX 模型与角色包</span></span>
+            <span class="sl-ico i3d"><img src="assets/icons3d/imageenhance.png" alt=""></span>
+            <span><b>图像增强</b><span>本地超分与云端增强</span></span>
           </button>
           <button data-shot="6">
             <span class="sl-ico i3d"><img src="assets/icons3d/models.png" alt=""></span>
@@ -579,7 +545,7 @@
           </button>
           <button data-shot="7">
             <span class="sl-ico i3d"><img src="assets/icons3d/settings.png" alt=""></span>
-            <span><b>系统设置</b><span>算力、内存与密钥管理</span></span>
+            <span><b>推理设置</b><span>批处理、线程与缓存</span></span>
           </button>
         </div>
       </div>
@@ -590,11 +556,11 @@
             <img src="assets/shots/home.jpg" alt="OnDevice Kit 首页" class="on">
             <img src="assets/shots/chat.jpg" alt="对话界面">
             <img src="assets/shots/vision.jpg" alt="图像识别界面">
-            <img src="assets/shots/tts.jpg" alt="语音合成界面">
-            <img src="assets/shots/tts2.jpg" alt="音色转换设置">
-            <img src="assets/shots/gsv.jpg" alt="GPT-SoVITS 模型管理">
+            <img src="assets/shots/tts.jpg" alt="图像生成界面">
+            <img src="assets/shots/tts2.jpg" alt="GPT-SoVITS 服务界面">
+            <img src="assets/shots/gsv.jpg" alt="图像增强界面">
             <img src="assets/shots/models.jpg" alt="模型管理与下载">
-            <img src="assets/shots/settings.jpg" alt="系统设置">
+            <img src="assets/shots/settings.jpg" alt="推理设置界面">
           </div>
         </div>
         <div class="shot-nav" id="shotNav"></div>
@@ -659,47 +625,9 @@
           不会盲目重试 —— 而是如实报告当前状态。
         </p>
       </div>
-    </div>
-  </div>
-</section>
 
-<!-- ============ 生态：角色 + 引擎 ============ -->
-<section class="sec" id="ecosystem">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="eyebrow">生态</div>
-      <h2>外部能力，接进来就能用</h2>
-      <p>App 内置几个引导角色，开箱就能用；模型扩展坞把六家云端引擎变成统一入口。</p>
-    </div>
 
-    <div class="group-head reveal"><h4>内置引导角色</h4><span>开箱即用，各配三档模型</span></div>
-    <div class="pals reveal">
-      <div class="pal">
-        <div class="pal-av" style="background:linear-gradient(135deg,#0E0D0C,#FAFAFA)">Pi</div>
-        <h5>Pip</h5><p>通用友好助理，什么都可以聊</p>
-        <div class="pal-chips"><span>通用</span><span>1.2B–4B</span></div>
-      </div>
-      <div class="pal">
-        <div class="pal-av" style="background:linear-gradient(135deg,#0F3D5E,#7BB9D7)">Co</div>
-        <h5>Codie</h5><p>口袋结对编程，代码问答与调试</p>
-        <div class="pal-chips"><span>编程</span><span>0.5B–4B</span></div>
-      </div>
-      <div class="pal">
-        <div class="pal-av" style="background:linear-gradient(135deg,#3B2E0E,#E8C97B)">Sa</div>
-        <h5>Sage</h5><p>耐心导师，把复杂概念讲到你懂</p>
-        <div class="pal-chips"><span>学习</span><span>1.2B–4B</span></div>
-      </div>
-      <div class="pal">
-        <div class="pal-av" style="background:linear-gradient(135deg,#3B0E5E,#C99BE0)">Ec</div>
-        <h5>Echo</h5><p>角色扮演伙伴，擅长设定与氛围</p>
-        <div class="pal-chips"><span>角色扮演</span><span>1B–4B</span></div>
-      </div>
-    </div>
-    <p style="margin-top:18px;font-size:13.5px" class="reveal">
-      每个角色都带系统提示词、模型引用与推荐提示词，可直接改写成你自己的助手。
-    </p>
-
-    <div class="group-head reveal"><h4>模型扩展坞</h4><span>六家引擎，自带密钥直接用</span></div>
+<div class="group-head reveal"><h4>模型扩展坞</h4><span>六家云端引擎，给智能体当后援大脑</span></div>
     <div class="eng-table reveal">
       <div class="eng">
         <span class="eng-name"><i class="eng-dot" style="background:#4ade80"></i>智谱 AI</span>
@@ -731,7 +659,46 @@
         <span class="eng-desc">Gemini 2.5 Flash / Pro 等 3 个 · 上下文 60K</span>
         <span class="eng-quota net">需解决网络</span>
       </div>
+    </div>    </div>
+  </div>
+</section>
+
+<!-- ============ 生态：角色 + 引擎 ============ -->
+<section class="sec" id="ecosystem">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">生态</div>
+      <h2>外部能力，接进来就能用</h2>
+      <p>App 内置几个引导角色，开箱就能用，也都能改写成你自己的助手。</p>
     </div>
+
+    <div class="group-head reveal"><h4>内置引导角色</h4><span>开箱即用，各配三档模型</span></div>
+    <div class="pals reveal">
+      <div class="pal">
+        <div class="pal-av" style="background:linear-gradient(135deg,#0E0D0C,#FAFAFA)">Pi</div>
+        <h5>Pip</h5><p>通用友好助理，什么都可以聊</p>
+        <div class="pal-chips"><span>通用</span><span>1.2B–4B</span></div>
+      </div>
+      <div class="pal">
+        <div class="pal-av" style="background:linear-gradient(135deg,#0F3D5E,#7BB9D7)">Co</div>
+        <h5>Codie</h5><p>口袋结对编程，代码问答与调试</p>
+        <div class="pal-chips"><span>编程</span><span>0.5B–4B</span></div>
+      </div>
+      <div class="pal">
+        <div class="pal-av" style="background:linear-gradient(135deg,#3B2E0E,#E8C97B)">Sa</div>
+        <h5>Sage</h5><p>耐心导师，把复杂概念讲到你懂</p>
+        <div class="pal-chips"><span>学习</span><span>1.2B–4B</span></div>
+      </div>
+      <div class="pal">
+        <div class="pal-av" style="background:linear-gradient(135deg,#3B0E5E,#C99BE0)">Ec</div>
+        <h5>Echo</h5><p>角色扮演伙伴，擅长设定与氛围</p>
+        <div class="pal-chips"><span>角色扮演</span><span>1B–4B</span></div>
+      </div>
+    </div>
+    <p style="margin-top:18px;font-size:13.5px" class="reveal">
+      每个角色都带系统提示词、模型引用与推荐提示词，可直接改写成你自己的助手。
+    </p>
+
   </div>
 </section>
 
@@ -741,7 +708,6 @@
     <div class="sec-head reveal">
       <div class="eyebrow">工程实现</div>
       <h2>功能背后的实现</h2>
-      <p>挑了六处关键实现，说明每个功能背后的技术方案。</p>
     </div>
 
     <div class="deep">
@@ -888,49 +854,6 @@
   </div>
 </section>
 
-<!-- ============ 设备档位 ============ -->
-<section class="sec" id="tier">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="eyebrow">设备适配</div>
-      <h2>按设备实际硬件定档</h2>
-      <p>规则引擎读系统 SoC 型号、硬件代号、CPU 指令集与内存大小，查表得出档位，
-         再据此决定推荐模型、GPU 层数与文生图量化策略。拖动滑块看结果。</p>
-    </div>
-
-    <div class="sim reveal">
-      <div class="sim-panel">
-        <h4>你的设备</h4>
-        <div class="slider-row">
-          <label>内存 <b><span id="ramV">6</span> GB</b></label>
-          <input type="range" id="ram" min="2" max="16" step="1" value="6">
-        </div>
-        <div class="slider-row">
-          <label>SoC 档次 <b><span id="socV">中端</span></b></label>
-          <input type="range" id="soc" min="0" max="3" step="1" value="1">
-        </div>
-        <div class="slider-row">
-          <label>CPU 指令集 <b><span id="isaV">含 dotprod</span></b></label>
-          <input type="range" id="isa" min="0" max="2" step="1" value="1">
-        </div>
-        <h4 style="margin-top:26px">档位矩阵（内存 × SoC）</h4>
-        <div class="matrix">
-          <table>
-            <thead><tr><th>内存 \ SoC</th><th>入门</th><th>中端</th><th>高端</th><th>旗舰</th></tr></thead>
-            <tbody id="tierMatrix"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="tier-out">
-        <div class="tier-badge" id="tierBadge"><span class="dot" style="background:#10b981"></span><span id="tierName">中端档位 · mid</span></div>
-        <p style="font-size:14.5px" id="tierDesc"></p>
-        <ul class="rec-list" id="recList"></ul>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ============ 界面风格 ============ -->
 <section class="sec" id="style">
   <div class="wrap">
@@ -1011,21 +934,6 @@
         <p style="margin-top:16px">本地功能不需要账号。装好后到「模型管理」导入 GGUF 文件，或从 Hugging Face 直接下载，
            不联网也能用；账号是可选的，用于云端资料同步与接收消息通知。App 内还内置了图文使用说明与 <button type="button" class="qq-inline" data-qq-open>QQ 群入口</button>。</p>
         <div class="dl-list">
-          <div class="dl-item dl-apk">
-            <span class="di-ico i3d"><img src="assets/icons3d/download.png" alt=""></span>
-            <div class="dl-apk-body">
-              <b>Android 安装包 <span class="dl-meta">v1.20.1 (202) · 122 MB</span></b>
-              <span class="dl-apk-row">
-                <a id="apkDownload" class="dl-btn" href="https://github.com/Camille-2010/OnDevice-Kit/releases/download/v1.20.1-202/OnDeviceKit-v1.20.1-202-release.apk" download="OnDeviceKit-v1.20.1-202-release.apk">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>
-                  下载 APK
-                </a>
-                <span id="apkLine" class="dl-line">正在选择最快线路…</span>
-                <button type="button" id="apkSwitch" class="dl-switch" hidden>换一条线路</button>
-              </span>
-              <span class="dl-note">侧载安装，无需应用商店 · 自动切换公共加速线路，失败自动回退 GitHub 直连 · SHA-256 017560208c70e342…</span>
-            </div>
-          </div>
           <div class="dl-item">
             <span class="di-ico i3d"><svg viewBox="0 0 24 24" fill="none">
 <path d="M8.4 3H4.6C4.03995 3 3.75992 3 3.54601 3.10899C3.35785 3.20487 3.20487 3.35785 3.10899 3.54601C3 3.75992 3 4.03995 3 4.6V8.4C3 8.96005 3 9.24008 3.10899 9.45399C3.20487 9.64215 3.35785 9.79513 3.54601 9.89101C3.75992 10 4.03995 10 4.6 10H8.4C8.96005 10 9.24008 10 9.45399 9.89101C9.64215 9.79513 9.79513 9.64215 9.89101 9.45399C10 9.24008 10 8.96005 10 8.4V4.6C10 4.03995 10 3.75992 9.89101 3.54601C9.79513 3.35785 9.64215 3.20487 9.45399 3.10899C9.24008 3 8.96005 3 8.4 3Z" stroke="#243044" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1117,7 +1025,7 @@
         <img src="assets/icons3d/app-icon.png" alt="OnDevice Kit" class="brand-mark">
         <span>OnDevice Kit</span>
       </div>
-      <p class="foot-note">装在手机里的 AI 工作台。七类创作能力，加上工具系统、手机操作、多引擎路由与可选账号消息，本地与云端随时切换。</p>
+      <p class="foot-note">装进手机里的 AI 工具箱。七类创作能力，加上工具系统、手机操作、多引擎路由与可选账号消息，本地与云端随时切换。</p>
       <div class="foot-meta">
         <a href="https://github.com/Camille-2010/OnDevice-Kit" target="_blank" rel="noopener noreferrer">github.com/Camille-2010/OnDevice-Kit</a>
         <span>MIT 许可 · 基于 PocketPal AI 二次开发</span>
