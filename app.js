@@ -85,55 +85,44 @@
     setTimeout(function () { document.documentElement.classList.remove("no-anim"); }, 900);
   }
 
-  /* ---------- 能力卡展开 ---------- */
+  /* ---------- 能力卡：只认手动点击，不随滚动自动展开 ---------- */
   var cards = document.querySelectorAll(".wcard");
   cards.forEach(function (c) {
     c.addEventListener("click", function () {
-      // 用户手动点过的卡打标：滚到中部时的自动展开/合上不再碰它
-      c.dataset.userToggled = "1";
       c.classList.toggle("open");
     });
   });
 
-  /* ---------- 手机端：卡片滚到屏幕中部自动展开，翻过去自动合上 ----------
-     · 仅 ≤820px 生效（matchMedia 门控），桌面保持纯手动
-     · 用中部带 IntersectionObserver（上下各收 42%）：进带展开、出带合上
-     · 展开前先跑一次按压回弹动画（pressed → springing），模拟"点了一下"
-     · 用户手动点过的卡（userToggled）完全交给用户 */
-  var pressPulse = function (el) {
-    if (el.classList.contains("springing")) return;
-    el.classList.add("pressed");
-    setTimeout(function () {
-      el.classList.remove("pressed");
-      el.classList.add("springing");
-      setTimeout(function () { el.classList.remove("springing"); }, 560);
-    }, 130);
-  };
-  var mqMobile = window.matchMedia("(max-width: 820px)");
-  var midBand = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      var el = e.target;
-      if (el.dataset.userToggled) return;
-      if (e.isIntersecting) {
-        if (!el.classList.contains("open")) {
-          el.classList.add("open");
-          pressPulse(el);
-        }
-      } else if (el.classList.contains("open")) {
-        el.classList.remove("open");
+  /* ---------- 能力卡默认精简展示 ----------
+     创作组 8 张先显示，其余 14 张收在按钮后面。
+     这样手机上不用一进来就滑过 22 张卡；点按钮可随时全展开，
+     功能没有删，只是默认不铺满。 */
+  var wallMore = document.getElementById("wallMore");
+  if (wallMore) {
+    var allCards = Array.prototype.slice.call(cards);
+    var baseCount = 7;
+    var hiddenCount = Math.max(0, allCards.length - baseCount);
+    var extraCards = allCards.slice(baseCount);
+    var extraHeads = Array.prototype.slice.call(
+      document.querySelectorAll("#capabilities .group-head")
+    ).slice(1);
+    var label = wallMore.querySelector(".wall-more-label");
+
+    function setWallExpanded(expanded) {
+      extraCards.forEach(function (el) { el.classList.toggle("is-extra", !expanded); });
+      extraHeads.forEach(function (el) { el.classList.toggle("is-extra", !expanded); });
+      wallMore.setAttribute("aria-expanded", expanded ? "true" : "false");
+      if (label) {
+        label.textContent = expanded
+          ? "收起全部"
+          : "展开剩余 " + hiddenCount + " 项";
       }
-    });
-  }, { rootMargin: "-42% 0px -42% 0px", threshold: 0 });
-  function syncCardObserver() {
-    if (mqMobile.matches) {
-      cards.forEach(function (c) { midBand.observe(c); });
-    } else {
-      cards.forEach(function (c) { midBand.unobserve(c); });
     }
+    setWallExpanded(false);
+    wallMore.addEventListener("click", function () {
+      setWallExpanded(wallMore.getAttribute("aria-expanded") !== "true");
+    });
   }
-  syncCardObserver();
-  if (mqMobile.addEventListener) mqMobile.addEventListener("change", syncCardObserver);
-  else mqMobile.addListener(syncCardObserver);
 
   /* 有角标（实验性 / 提示）的卡片：标题让出右侧空间。
      CSS :has() 在旧浏览器无效，这里用 JS 兜底。 */
@@ -268,127 +257,16 @@
     });
   });
 
-  /* ---------- 设备档位：真实矩阵 ---------- */
-  var ram = document.getElementById("ram");
-  var soc = document.getElementById("soc");
-  var isa = document.getElementById("isa");
-  var tierName = document.getElementById("tierName");
-  var tierDesc = document.getElementById("tierDesc");
-  var tierBadge = document.getElementById("tierBadge");
-  var recList = document.getElementById("recList");
-  var matrixBody = document.getElementById("tierMatrix");
-
-  var SOC_LABEL = ["入门", "中端", "高端", "旗舰"];
-  var ISA_LABEL = ["基础", "含 dotprod", "含 i8mm / sve2"];
-
-  /* 内存档 × SoC 档 → 设备档位（对齐源码 deviceRules 的 tier_matrix 结构） */
-  var RAM_BANDS = [
-    { max: 4, label: "< 4GB" },
-    { max: 6, label: "4–6GB" },
-    { max: 8, label: "6–8GB" },
-    { max: 12, label: "8–12GB" },
-    { max: Infinity, label: "12GB+" }
-  ];
-  var MATRIX = [
-    /* lt-4 */  ["low", "low", "low", "low"],
-    /* 4-6  */  ["low", "low", "mid", "mid"],
-    /* 6-8  */  ["low", "mid", "high", "high"],
-    /* 8-12 */  ["mid", "high", "high", "flagship"],
-    /* 12+  */  ["mid", "high", "high", "flagship"]
-  ];
-  var TIERS = {
-    low: {
-      name: "入门档位 · low", color: "#f59e0b",
-      desc: "认不出强 SoC，模型开在 CPU 上。推荐轻量模型与保守量化，宁可慢也别崩。",
-      recs: [
-        ["推荐模型", "gemma-3-1b · bonsai-1.7b Q1_0"],
-        ["视觉模型", "lfm2-vl-1.6b（多模态）"],
-        ["文生图", "SD 1.5 · 省内存量化档"],
-        ["上下文长度", "2048"]
-      ]
-    },
-    mid: {
-      name: "中端档位 · mid", color: "#10b981",
-      desc: "主流中端机档位。默认启用 GPU 加速，可跑 3B 级模型与轻量视觉任务。",
-      recs: [
-        ["推荐模型", "smollm3-3b · lfm2-2.6b · qwen3-1.7b"],
-        ["视觉模型", "lfm2-vl-1.6b（多模态）"],
-        ["文生图", "SD 1.5 / SDXL · 高质量档"],
-        ["上下文长度", "4096"]
-      ]
-    },
-    high: {
-      name: "高端档位 · high", color: "#3b82f6",
-      desc: "旗舰 SoC 或大内存组合。可承载 7B 级模型与完整多模态管线，超分与出图均有较好表现。",
-      recs: [
-        ["推荐模型", "gemma-3-4b · bonsai-8b · phi-4-mini"],
-        ["视觉模型", "gemma-4-e2b（多模态）"],
-        ["文生图", "SDXL / FLUX · 高质量档"],
-        ["上下文长度", "8192"]
-      ]
-    },
-    flagship: {
-      name: "旗舰档位 · flagship", color: "#a855f7",
-      desc: "完整旗舰配置。解锁全部加速后端与高级参数：推测解码、Flash Attention、多图多模态。",
-      recs: [
-        ["推荐模型", "gemma-3-4b · lfm2.5-8b-a1b · qwen3.5-4b"],
-        ["视觉模型", "gemma-4-e4b（多模态）"],
-        ["文生图", "FLUX · 高质量档"],
-        ["上下文长度", "16384+"]
-      ]
-    }
-  };
-  var TIER_CLASS = { low: "t-low", mid: "t-mid", high: "t-high", flagship: "t-flagship" };
-
-  function ramBandIdx(r) {
-    for (var i = 0; i < RAM_BANDS.length; i++) if (r <= RAM_BANDS[i].max) return i;
-    return RAM_BANDS.length - 1;
-  }
-
-  function renderMatrix() {
-    var html = RAM_BANDS.map(function (b, i) {
-      var tds = MATRIX[i].map(function (t) {
-        return '<td class="' + TIER_CLASS[t] + '">' + t + "</td>";
-      }).join("");
-      return "<tr><td>" + b.label + "</td>" + tds + "</tr>";
-    }).join("");
-    matrixBody.innerHTML = html;
-  }
-  renderMatrix();
-
-  function render() {
-    var r = +ram.value, s = +soc.value, i = +isa.value;
-    document.getElementById("ramV").textContent = r;
-    document.getElementById("socV").textContent = SOC_LABEL[s];
-    document.getElementById("isaV").textContent = ISA_LABEL[i];
-
-    // 指令集提升一档认知度：含 i8mm/sve2 直接视为旗舰 SoC
-    var effectiveSoc = i === 2 ? 3 : s;
-    var key = MATRIX[ramBandIdx(r)][effectiveSoc];
-    var t = TIERS[key];
-    tierName.textContent = t.name;
-    tierDesc.textContent = t.desc;
-    tierBadge.style.background = t.color + "22";
-    tierBadge.style.color = t.color;
-    tierBadge.querySelector(".dot").style.background = t.color;
-
-    recList.innerHTML = t.recs.map(function (x) {
-      return "<li><b>" + x[0] + "</b><span>" + x[1] + "</span></li>";
-    }).join("");
-  }
-  [ram, soc, isa].forEach(function (el) { el.addEventListener("input", render); });
-  render();
-
   /* ---------- 真机截图轮播 ---------- */
   var SHOTS = [
     { file: "home",     title: "首页",       desc: "八宫格入口 + 状态仪表。顶部横幅可轮播，底部是四个主标签，首页实时显示各类模型数量、内存占用与云端连通状态。" },
     { file: "chat",     title: "对话",       desc: "可切换角色的多轮对话。工具调用、思考过程与用量统计都在气泡里，模型能力不匹配时会在发送前提示。" },
     { file: "vision",   title: "图像识别",   desc: "选图后交给本地多模态模型。视觉投影层单独绑定与管理，缺投影层时会明确告诉你是哪种情况。" },
-    { file: "tts",      title: "语音合成",   desc: "四个引擎可选，音色可试听可更换，语速可调。为对话自动配音时会在生成过程中就开口。" },
-    { file: "tts2",     title: "音色转换",   desc: "变调半音数、检索比例可调，本地与云端两种模式分开。已保存的角色包可以直接选用。" },
-    { file: "gsv",      title: "GPT-SoVITS", desc: "端侧 ONNX 推理的模型管理。共享 BERT 与每音色权重分开显示，状态一目了然。" },
+    { file: "tts",      title: "图像生成",   desc: "云端与本机两种出图方式，尺寸、步数、CFG 与正反向提示词都能调，本机模式完全离线。" },
+    { file: "tts2",     title: "GPT-SoVITS", desc: "连接自建的 GPT-SoVITS 服务，填好目标音色参考音频与文本，把一句话用目标音色重读出来。" },
+    { file: "gsv",      title: "图像增强",   desc: "本地超分模型离线可用，首次自动下载；选图后按倍率放大，也能切到云端处理。" },
     { file: "models",   title: "模型管理",   desc: "按你的机型档位推荐可用模型，标注体积与能力标签，点下载即可，下载走断点续传与国内镜像。" },
-    { file: "settings", title: "系统设置",   desc: "算力分配、内存策略、KV 缓存类型、密钥管理都在这里。所有密钥存系统钥匙串。" }
+    { file: "settings", title: "推理设置",   desc: "物理批处理、CPU 线程、图像令牌上限、KV 缓存类型与 Flash Attention 都在这里，按机型调推理性能。" }
   ];
 
   var shotScreen = document.getElementById("shotScreen");
