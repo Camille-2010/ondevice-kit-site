@@ -100,7 +100,7 @@
   var wallMore = document.getElementById("wallMore");
   if (wallMore) {
     var allCards = Array.prototype.slice.call(cards);
-    var baseCount = 7;
+    var baseCount = 6;
     var hiddenCount = Math.max(0, allCards.length - baseCount);
     var extraCards = allCards.slice(baseCount);
     var extraHeads = Array.prototype.slice.call(
@@ -130,43 +130,55 @@
     if (c.querySelector(".w-flag")) c.classList.add("has-flag");
   });
 
-  /* ---------- 移动端：抽屉菜单 ---------- */
-  var burger = document.getElementById("navBurger");
-  var sheet = document.getElementById("navSheet");
+  /* ---------- 主题：跟随系统 + 手动切换（记住选择） ----------
+     默认不写 data-theme，跟着系统 prefers-color-scheme 走；
+     点小方格后写入 localStorage，刷新后仍保持用户的手动选择。 */
+  (function () {
+    var root = document.documentElement;
+    var KEY = "odk-theme";
+    var meta = document.querySelector('meta[name="theme-color"]');
+    var toggle = document.getElementById("themeToggle");
 
-  function setSheet(open) {
-    if (!sheet || !burger) return;
-    burger.setAttribute("aria-expanded", open ? "true" : "false");
-    if (open) {
-      sheet.hidden = false;
-      // 强制 reflow，保证 opacity 过渡生效
-      void sheet.offsetWidth;
-      sheet.classList.add("in");
-      document.body.style.overflow = "hidden";
-    } else {
-      sheet.classList.remove("in");
-      document.body.style.overflow = "";
-      window.setTimeout(function () {
-        if (!sheet.classList.contains("in")) sheet.hidden = true;
-      }, 320);
+    function systemLight() {
+      return window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
     }
-  }
+    function isLight() {
+      var t = root.getAttribute("data-theme");
+      if (t === "light") return true;
+      if (t === "dark") return false;
+      return systemLight();
+    }
+    function syncMeta() {
+      if (meta) meta.setAttribute("content", isLight() ? "#f5f7fc" : "#080b14");
+    }
 
-  if (burger && sheet) {
-    burger.addEventListener("click", function () {
-      setSheet(burger.getAttribute("aria-expanded") !== "true");
-    });
-    sheet.querySelectorAll("a").forEach(function (a) {
-      a.addEventListener("click", function () {
-        // 先解锁滚动再跳锚点，否则 body overflow:hidden 会吃掉滚动
-        setSheet(false);
-        document.body.style.overflow = "";
+    // 在首屏绘制前恢复用户选择，避免浅色系统下闪一下深色
+    try {
+      var saved = localStorage.getItem(KEY);
+      if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved);
+    } catch (e) { /* 隐私模式下 localStorage 不可用，忽略 */ }
+    syncMeta();
+    root.classList.add("theme-ready");
+
+    if (toggle) {
+      toggle.addEventListener("click", function () {
+        var next = isLight() ? "dark" : "light";
+        root.setAttribute("data-theme", next);
+        try { localStorage.setItem(KEY, next); } catch (e) { /* 忽略 */ }
+        syncMeta();
       });
-    });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") setSheet(false);
-    });
-  }
+    }
+
+    // 未手动指定时，系统主题变化要实时跟随
+    if (window.matchMedia) {
+      var mq = window.matchMedia("(prefers-color-scheme: light)");
+      var onChange = function () {
+        if (!root.getAttribute("data-theme")) syncMeta();
+      };
+      if (mq.addEventListener) mq.addEventListener("change", onChange);
+      else if (mq.addListener) mq.addListener(onChange);
+    }
+  })();
 
   /* 移动端底部操作栏已移除（2026-11-08） */
 
@@ -182,7 +194,7 @@
   var PRESS_SEL = [
     ".wcard", ".cap", ".pal", ".dl-item", ".eng", ".fb-layer", ".tool",
     ".style-card", ".shot-list button", ".shot-thumb", ".shot-nav button",
-    ".nav-cta", ".nav-sheet-in a", ".qq-btn"
+    ".nav-cta", ".nav-theme", ".qq-btn"
   ].join(",");
 
   function pressTarget(el) {
@@ -247,12 +259,14 @@
       });
     }
   }
+  var deepNav = document.getElementById("deepNav");
   navBtns.forEach(function (b) {
     b.addEventListener("click", function () {
       showPane(b.dataset.pane);
-      /* 窄屏下标签条是横向滚动的，切换后把当前项滚进可视区 */
-      if (b.scrollIntoView) {
-        try { b.scrollIntoView({ block: "nearest", inline: "center" }); } catch (e) { /* 老浏览器忽略 */ }
+      /* 只横向滚动标签条本身，不能让页面上下跳（会把正文顶出视口） */
+      if (deepNav && deepNav.scrollWidth > deepNav.clientWidth) {
+        var target = b.offsetLeft - (deepNav.clientWidth - b.offsetWidth) / 2;
+        deepNav.scrollLeft = Math.max(0, target);
       }
     });
   });
@@ -261,8 +275,7 @@
   var SHOTS = [
     { file: "home",     title: "首页",       desc: "八宫格入口 + 状态仪表。顶部横幅可轮播，底部是四个主标签，首页实时显示各类模型数量、内存占用与云端连通状态。" },
     { file: "chat",     title: "对话",       desc: "可切换角色的多轮对话。工具调用、思考过程与用量统计都在气泡里，模型能力不匹配时会在发送前提示。" },
-    { file: "vision",   title: "图像识别",   desc: "选图后交给本地多模态模型。视觉投影层单独绑定与管理，缺投影层时会明确告诉你是哪种情况。" },
-    { file: "tts",      title: "图像生成",   desc: "云端与本机两种出图方式，尺寸、步数、CFG 与正反向提示词都能调，本机模式完全离线。" },
+    { file: "tts",      title: "图像生成",   desc: "云端与本机两种出图方式，尺寸、步数、CFG 与正反向提示词都能调，本机模式离线运行。" },
     { file: "tts2",     title: "GPT-SoVITS", desc: "连接自建的 GPT-SoVITS 服务，填好目标音色参考音频与文本，把一句话用目标音色重读出来。" },
     { file: "gsv",      title: "图像增强",   desc: "本地超分模型离线可用，首次自动下载；选图后按倍率放大，也能切到云端处理。" },
     { file: "models",   title: "模型管理",   desc: "按你的机型档位推荐可用模型，标注体积与能力标签，点下载即可，下载走断点续传与国内镜像。" },
@@ -353,61 +366,6 @@
     });
   }, { threshold: 0.25 });
   if (shotsSec) shotsObs.observe(shotsSec);
-
-  /* ---------- 手机操作演示 ---------- */
-  var miniScreen = document.querySelector(".mini-screen");
-  var cursor = document.getElementById("mCursor");
-  var miniItems = Array.prototype.slice.call(document.querySelectorAll(".mini-item"));
-  var phoneSec = document.getElementById("agents");
-  var phonePlayed = false;
-
-  function runPhoneDemo() {
-    if (!miniScreen || !cursor) return;
-    miniItems.forEach(function (it) { it.classList.remove("tapped"); });
-    // 依次点击第 2、4、6 项
-    var seq = [1, 3, 5];
-    var step = 0;
-    function next() {
-      if (step >= seq.length) {
-        cursor.style.opacity = "0";
-        return;
-      }
-      var idx = seq[step];
-      var el = miniItems[idx];
-      var rect = el.getBoundingClientRect();
-      var srect = miniScreen.getBoundingClientRect();
-      var x = rect.left - srect.left + rect.width / 2 - 10;
-      var y = rect.top - srect.top + rect.height / 2 - 10;
-      cursor.style.opacity = "1";
-      cursor.style.left = x + "px";
-      cursor.style.top = y + "px";
-
-      // 涟漪
-      setTimeout(function () {
-        var rip = document.createElement("div");
-        rip.className = "mini-ripple";
-        rip.style.left = (x - 7) + "px";
-        rip.style.top = (y - 7) + "px";
-        miniScreen.appendChild(rip);
-        setTimeout(function () { rip.remove(); }, 1500);
-        el.classList.add("tapped");
-      }, 880);
-
-      step++;
-      setTimeout(next, 1650);
-    }
-    setTimeout(next, 350);
-  }
-
-  var phoneObs = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (e.isIntersecting && !phonePlayed) {
-        phonePlayed = true;
-        setTimeout(runPhoneDemo, 400);
-      }
-    });
-  }, { threshold: 0.35 });
-  if (phoneSec) phoneObs.observe(phoneSec);
 
   /* ---------- 终端演示 ---------- */
   var termBody = document.getElementById("termBody");
