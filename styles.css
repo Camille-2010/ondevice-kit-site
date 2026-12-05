@@ -1150,6 +1150,12 @@ html.no-anim .reveal { opacity: 1 !important; transform: none !important; transi
     transform: none;
   }
   .wcard:hover::before { opacity: 0; }
+  /* 触屏上按压光晕压到极淡、消退更快：只留下弹性反馈，
+     避免点一下卡片就亮起一大片主色、看起来像"光卡住了" */
+  .wcard.pressed::before, .cap.pressed::before,
+  :root[data-theme="light"] .wcard.pressed::before,
+  :root[data-theme="light"] .cap.pressed::before { opacity: 0.1 !important; }
+  .wcard::before, .cap::before { transition: opacity 0.18s var(--ease); }
 }
 
 
