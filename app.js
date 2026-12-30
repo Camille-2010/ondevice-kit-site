@@ -42,8 +42,18 @@
     window.scrollTo(0, Math.max(0, Math.min(y, max)));
   }
 
-  function jumpTo(id, smooth) {
-    var t = document.querySelector(id);
+  /* 按 id 定位锚点（用 getElementById 替代 querySelector，
+     避免 #%、#a[b 等畸形 hash 触发 SyntaxError 使整段脚本中断）。 */
+  function targetForHash(rawHash) {
+    if (!rawHash || rawHash.charAt(0) !== "#" || rawHash.length < 2) return null;
+    var id = rawHash.slice(1);
+    try { id = decodeURIComponent(id); } catch (e) {}
+    if (!id) return null;
+    return document.getElementById(id);
+  }
+
+  function jumpTo(hash, smooth) {
+    var t = targetForHash(hash);
     if (!t) return;
     revealIn(t);
     var y = t.getBoundingClientRect().top + window.scrollY - 78;
@@ -67,7 +77,7 @@
     function locate() {
       revealIn(document);
       void document.body.offsetHeight;   // 强制 reflow
-      var t = document.querySelector(location.hash);
+      var t = targetForHash(location.hash);
       if (t) {
         var y = t.getBoundingClientRect().top + window.scrollY - 78;
         scrollToY(y);
@@ -596,108 +606,73 @@
   })();
 
 
-  /* ---------- APK 下载：GitHub Releases 直链 + 公共加速线路自动切换 ----------
-     设计要点（严格保证「点击直接下载、不跳转其他页面」）：
-     · <a download> 的 href 默认就是 GitHub 直连 —— JS 完全失效时点击仍能直接下载，
-       服务端返回 Content-Disposition: attachment，浏览器不会导航到别的页面。
-     · TRUSTED 是实测确认返回 APK 的线路（ghproxy.net 加速 / GitHub 直连）。
-     · 备用公共代理常有 HTML 验证页，不能只凭「连得上」就选：必须用 CORS HEAD
-       读到 Content-Type 确认为 APK 才自动采纳；读不到就跳过，最终回退直连。
-     · 「换一条线路」按钮可手动轮换全部线路（用户主动行为）。 */
+  /* ---------- APK 下载：精选固定线路 + 手动切换 + 官方 SHA-256 校验 ----------
+     安全设计（替代旧的自动探测公共代理方案）：
+     · 不再把来路不明的公共加速代理加入自动轮换（ghfast / gitmirror / llkk 已移除，
+       实测 HEAD 大量 502，且仅凭 Content-Type 就自动信任存在换包风险）。
+     · 彻底移除 mode:"no-cors" 假探测：opaque 响应无法区分 200 与 404/502，
+       会把失效线路误判为可用。也不做任何跨域盲探后自动跳线。
+     · 默认使用国内实测稳定的 ghproxy.net，用户可点「换一条线路」在 3 条精选线路间
+       手动轮换（ghproxy.net / gh-proxy.com / GitHub 官方直连），永不断链。
+     · 页面展示 GitHub 官方计算并公布的 SHA-256 与一键复制，方便下载后核对安装包。 */
   (function () {
     var a = document.getElementById("apkDownload");
-    var line = document.getElementById("apkLine");
-    var sw = document.getElementById("apkSwitch");
     if (!a) return;
     var REL = "https://github.com/Camille-2010/OnDevice-Kit/releases/download/v1.20.1-202/OnDeviceKit-v1.20.1-202-release.apk";
-    var TRUSTED = [
+    var SOURCES = [
       { name: "加速线路 · ghproxy.net", url: "https://ghproxy.net/" + REL },
-      { name: "GitHub 直连", url: REL }
+      { name: "备用加速 · gh-proxy.com", url: "https://gh-proxy.com/" + REL },
+      { name: "GitHub 官方直连", url: REL }
     ];
-    var CANDIDATES = [
-      { name: "备用加速 · ghfast", url: "https://ghfast.top/" + REL },
-      { name: "备用加速 · gh-proxy", url: "https://gh-proxy.com/" + REL },
-      { name: "备用加速 · gitmirror", url: "https://hub.gitmirror.com/" + REL },
-      { name: "备用加速 · llkk", url: "https://gh.llkk.cc/" + REL }
-    ];
-    var SOURCES = TRUSTED.concat(CANDIDATES);
-    var DIRECT = 1;                 // TRUSTED[1] = GitHub 直连
-    var chosen = DIRECT;
-    var PROBE_MS = 2600;
+    var line = document.getElementById("apkLine");
+    var sw = document.getElementById("apkSwitch");
+    var chosen = 0;
 
-    function setLine(text) { if (line) line.textContent = text; }
-    function use(idx, suffix) {
+    function use(idx) {
       chosen = idx;
       a.href = SOURCES[idx].url;
-      setLine("当前：" + SOURCES[idx].name + (suffix || ""));
-      if (sw) sw.hidden = false;
+      if (line) line.textContent = "下载线路：" + SOURCES[idx].name;
     }
-    function ctrl() {
-      return ("AbortController" in window) ? new AbortController() : null;
-    }
-    function once(fn, ms) {
-      return new Promise(function (resolve) {
-        var done = false, c = ctrl();
-        var timer = setTimeout(function () {
-          if (c) { try { c.abort(); } catch (e) {} }
-          finish(false);
-        }, ms);
-        function finish(v) {
-          if (done) return;
-          done = true;
-          clearTimeout(timer);
-          resolve(v);
-        }
-        fn(finish, c);
-      });
-    }
-    /* 已验证线路：只判断能否连通（no-cors，读不到状态码但能排除连不上/超时） */
-    function probeTrusted(s) {
-      return once(function (finish, c) {
-        var opt = { method: "HEAD", mode: "no-cors", cache: "no-store" };
-        if (c) opt.signal = c.signal;
-        try {
-          fetch(s.url, opt).then(function () { finish(true); },
-                                function () { finish(false); });
-        } catch (e) { finish(false); }
-      }, PROBE_MS);
-    }
-    /* 备用线路：必须 CORS 可读且 Content-Type 是 APK，否则一律不自动采纳 */
-    function probeStrict(s) {
-      return once(function (finish, c) {
-        var opt = { method: "HEAD", mode: "cors", cache: "no-store" };
-        if (c) opt.signal = c.signal;
-        try {
-          fetch(s.url, opt).then(function (r) {
-            var ct = (r.headers.get("content-type") || "").toLowerCase();
-            var isApk = ct.indexOf("android.package-archive") >= 0 ||
-                        ct.indexOf("octet-stream") >= 0;
-            finish(!!(r.ok && isApk));
-          }, function () { finish(false); });
-        } catch (e) { finish(false); }
-      }, PROBE_MS);
-    }
-
-    if ("fetch" in window && "Promise" in window) {
-      probeTrusted(TRUSTED[0]).then(function (ok) {
-        if (ok) { use(0, " · 自动选择"); return; }
-        return Promise.all(CANDIDATES.map(probeStrict)).then(function (res) {
-          var idx = -1;
-          for (var i = 0; i < res.length; i++) {
-            if (res[i] === true) { idx = TRUSTED.length + i; break; }
-          }
-          if (idx >= 0) use(idx, " · 备用线路");
-          else use(DIRECT, " · 直连兜底");
-        });
-      }).catch(function () { use(DIRECT, " · 直连兜底"); });
-    } else {
-      use(DIRECT, " · 直连");
-    }
+    use(0); // 同步设置默认线路，不做延迟跳线
 
     if (sw) {
+      sw.hidden = false;
       sw.addEventListener("click", function () {
-        var next = (chosen + 1) % SOURCES.length;
-        use(next, " · 手动切换");
+        use((chosen + 1) % SOURCES.length);
+      });
+    }
+
+    var copyBtn = document.getElementById("apkShaCopy");
+    if (copyBtn) {
+      var timer = null;
+      copyBtn.addEventListener("click", function () {
+        var sha = copyBtn.getAttribute("data-sha") || "";
+        if (!sha) return;
+        function ok() {
+          copyBtn.textContent = "已复制完整校验值";
+          copyBtn.classList.add("copied");
+          if (timer) clearTimeout(timer);
+          timer = setTimeout(function () {
+            copyBtn.textContent = "复制完整校验值";
+            copyBtn.classList.remove("copied");
+          }, 2000);
+        }
+        function fallback() {
+          var ta = document.createElement("textarea");
+          ta.value = sha;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); ok(); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(sha).then(ok, fallback);
+        } else {
+          fallback();
+        }
       });
     }
   })();

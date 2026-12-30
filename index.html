@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>OnDevice Kit — 装进手机里的 AI 工具箱</title>
 <link rel="icon" type="image/png" href="favicon.png">
-<link rel="apple-touch-icon" href="https://ondevkit-10h3s3oe.maozi.io/assets/icons3d/app-icon.png">
+<link rel="apple-touch-icon" href="assets/icons3d/app-icon.png">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -102,7 +102,7 @@
 }
 </script>
 
-<link rel="stylesheet" href="styles.css?v=52">
+<link rel="stylesheet" href="styles.css?v=54">
 </head>
 <body>
 
@@ -143,7 +143,7 @@
         对话、看图、画图、配音、变声、联网搜索、Linux 沙箱（实验性） —— 七类创作能力，
         外加工具系统与多引擎路由。
       </p>
-      <div class="hero-actions">
+      <div class="hero-actions dl-actions">
         <a class="btn btn-primary" id="apkDownload" href="https://github.com/Camille-2010/OnDevice-Kit/releases/download/v1.20.1-202/OnDeviceKit-v1.20.1-202-release.apk" download="OnDeviceKit-v1.20.1-202-release.apk">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>
           点击下载
@@ -152,6 +152,17 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg>
           看全部能力
         </a>
+      </div>
+      <div class="dl-meta">
+        <div class="dl-line-row">
+          <span class="dl-line-text" id="apkLine">下载线路：加速线路 · ghproxy.net</span>
+          <button type="button" class="dl-switch" id="apkSwitch" hidden>换一条线路</button>
+        </div>
+        <div class="dl-sha-row">
+          <span class="dl-sha-label">官方 SHA-256</span>
+          <code class="dl-sha-code" title="017560208c70e3429d9cf1ce1d78fef05d1c36cc60f6acefb06845dad29cb97a">017560208c70…45dad29cb97a</code>
+          <button type="button" class="dl-copy" id="apkShaCopy" data-sha="017560208c70e3429d9cf1ce1d78fef05d1c36cc60f6acefb06845dad29cb97a">复制完整校验值</button>
+        </div>
       </div>
       <div class="hero-stats">
         <div class="stat"><b>7</b><span>类创作能力</span></div>
@@ -181,7 +192,7 @@
     </div>
 
     <!-- 创作 -->
-    <div class="group-head reveal"><h4>创作</h4><span class="w-flag exp">本地非真克隆</span><i>点击卡片展开详细内容</i></div>
+    <div class="group-head reveal"><h4>创作</h4><span class="w-flag exp">本地非真克隆</span><i><span class="hint-full">点击卡片展开详细内容</span><span class="hint-mini">点击展开</span></i></div>
     <div class="wall reveal">
       <article class="wcard" style="color:#3b82f6">
         <div class="w-ico i3d"><img src="assets/icons3d/chat.png" alt="" loading="lazy"></div>
@@ -262,7 +273,7 @@
     </div>
 
     <!-- 智能 -->
-    <div class="group-head reveal"><h4>智能</h4><span>工具、搜索、推理调度与自动化</span><i>点击卡片展开详细内容</i></div>
+    <div class="group-head reveal"><h4>智能</h4><span>工具、搜索、推理调度与自动化</span><i><span class="hint-full">点击卡片展开详细内容</span><span class="hint-mini">点击展开</span></i></div>
     <div class="wall reveal">
       <article class="wcard" style="color:#a855f7">
         <div class="w-ico i3d"><svg viewBox="0 0 24 24" fill="none">
@@ -376,7 +387,7 @@
     </div>
 
     <!-- 生态 -->
-    <div class="group-head reveal"><h4>生态</h4><span>外部接入、账号同步与模型管理</span><i>点击卡片展开详细内容</i></div>
+    <div class="group-head reveal"><h4>生态</h4><span>外部接入、账号同步与模型管理</span><i><span class="hint-full">点击卡片展开详细内容</span><span class="hint-mini">点击展开</span></i></div>
     <div class="wall reveal">
       <article class="wcard" style="color:#818cf8">
         <div class="w-ico i3d"><img src="assets/icons3d/modeldock.png" alt="" loading="lazy"></div>
@@ -1022,6 +1033,6 @@
 </div>
 <div class="qq-toast" id="qqToast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=51"></script>
+<script src="app.js?v=54"></script>
 </body>
 </html>
