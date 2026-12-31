@@ -606,39 +606,171 @@
   })();
 
 
-  /* ---------- APK 下载：精选固定线路 + 手动切换 + 官方 SHA-256 校验 ----------
-     安全设计（替代旧的自动探测公共代理方案）：
-     · 不再把来路不明的公共加速代理加入自动轮换（ghfast / gitmirror / llkk 已移除，
-       实测 HEAD 大量 502，且仅凭 Content-Type 就自动信任存在换包风险）。
-     · 彻底移除 mode:"no-cors" 假探测：opaque 响应无法区分 200 与 404/502，
-       会把失效线路误判为可用。也不做任何跨域盲探后自动跳线。
-     · 默认使用国内实测稳定的 ghproxy.net，用户可点「换一条线路」在 3 条精选线路间
-       手动轮换（ghproxy.net / gh-proxy.com / GitHub 官方直连），永不断链。
-     · 页面展示 GitHub 官方计算并公布的 SHA-256 与一键复制，方便下载后核对安装包。 */
+  /* ---------- APK 下载：自动测速选最快线路 + 手动切换 + 官方 SHA-256 校验 ----------
+     安全设计：
+     · 默认线路固定为「GitHub 官方直连」（首屏与无 JS 时的 href 也是官方直连），
+       第三方加速线路明确标注「第三方」，并仅在测速验证通过后才可能被自动优选。
+     · 自动选线只信任「可验证」的线路：用 fetch + Range 拉取前 32 KB，校验
+       HTTP 200/206 且文件头确为 APK 魔数 PK（0x50 0x4B），再按实测吞吐选最快。
+       不做 mode:"no-cors" 的盲探（opaque 响应分不清 200 与 404/502）。
+     · ghproxy.net 与 GitHub 官方直连不返回 CORS 头，浏览器读不到状态，因此
+       不参与自动测速；作为默认兜底和手动换线选项保留。
+     · 手动点「换一条线路」后以用户选择为准，自动测速结果不再覆盖。
+     · 页面展示 GitHub 官方公布的 SHA-256 与一键复制，下载后可核对安装包；
+       App 端「检查更新」下载完成后会用同一 SHA-256 强制校验，不一致拒装。 */
   (function () {
     var a = document.getElementById("apkDownload");
     if (!a) return;
     var REL = "https://github.com/Camille-2010/OnDevice-Kit/releases/download/v1.20.1-202/OnDeviceKit-v1.20.1-202-release.apk";
     var SOURCES = [
-      { name: "加速线路 · ghproxy.net", url: "https://ghproxy.net/" + REL },
-      { name: "备用加速 · gh-proxy.com", url: "https://gh-proxy.com/" + REL },
-      { name: "GitHub 官方直连", url: REL }
+      { name: "GitHub 官方直连", url: REL, probe: false, third: false },
+      { name: "ghproxy.net（第三方）", url: "https://ghproxy.net/" + REL, probe: false, third: true },
+      { name: "gh-proxy.com（第三方）", url: "https://gh-proxy.com/" + REL, probe: true, third: true },
+      { name: "gh-proxy.org（第三方）", url: "https://gh-proxy.org/" + REL, probe: true, third: true }
     ];
     var line = document.getElementById("apkLine");
     var sw = document.getElementById("apkSwitch");
     var chosen = 0;
+    var manual = false;
+    var finished = false;
+    var active = [];
+    var CACHE_KEY = "odk_apk_route_v2";
+    var PROBE_BYTES = 32768;       // 32 KB，校验 PK 魔数并估算吞吐，慢网也能完成
+    var PROBE_TIMEOUT = 8000;      // 单条线路最长等待 8 秒
 
-    function use(idx) {
+    function fmtSpeed(mbps) {
+      if (!mbps || !isFinite(mbps)) return "";
+      if (mbps >= 1) return " · " + mbps.toFixed(1) + " MB/s";
+      return " · " + Math.max(1, Math.round(mbps * 1024)) + " KB/s";
+    }
+
+    function use(idx, note) {
       chosen = idx;
       a.href = SOURCES[idx].url;
-      if (line) line.textContent = "下载线路：" + SOURCES[idx].name;
+      if (line) line.textContent = "下载线路：" + SOURCES[idx].name + (note || "");
     }
-    use(0); // 同步设置默认线路，不做延迟跳线
+    use(0, "（测速中…）"); // 默认官方直连，测速完成后再决定是否切换第三方线路
+
+    function abortAll() {
+      for (var i = 0; i < active.length; i++) {
+        try { active[i].abort(); } catch (e) {}
+      }
+      active = [];
+    }
 
     if (sw) {
       sw.hidden = false;
       sw.addEventListener("click", function () {
-        use((chosen + 1) % SOURCES.length);
+        manual = true;
+        finished = true;
+        abortAll();
+        use((chosen + 1) % SOURCES.length, " · 手动选择");
+      });
+    }
+
+    // ---- 自动测速：只对支持 CORS 的线路做真实字节校验 + 吞吐测量 ----
+    function readCache() {
+      try {
+        var raw = sessionStorage.getItem(CACHE_KEY);
+        if (!raw) return null;
+        var c = JSON.parse(raw);
+        if (!c || typeof c.idx !== "number" || !SOURCES[c.idx] || !SOURCES[c.idx].probe) return null;
+        if (Date.now() - (c.ts || 0) > 10 * 60 * 1000) return null;
+        return c;
+      } catch (e) { return null; }
+    }
+    function saveCache(idx, mbps) {
+      try {
+        sessionStorage.setItem(CACHE_KEY, JSON.stringify({ idx: idx, mbps: mbps, ts: Date.now() }));
+      } catch (e) {}
+    }
+
+    function autoNote(idx, mbps) {
+      return " · 自动优选" + fmtSpeed(mbps) + (SOURCES[idx].third ? " · 请核对 SHA-256" : "");
+    }
+
+    var cached = readCache();
+    if (cached) {
+      use(cached.idx, autoNote(cached.idx, cached.mbps));
+    } else if (!window.fetch || !window.AbortController || !window.ReadableStream) {
+      if (line) line.textContent = "下载线路：" + SOURCES[0].name + "（可手动换线）";
+    } else {
+      var jobs = [];
+      for (var si = 0; si < SOURCES.length; si++) {
+        if (!SOURCES[si].probe) continue;
+        (function (idx) {
+          var src = SOURCES[idx];
+          jobs.push(new Promise(function (resolve) {
+            var ctrl = new AbortController();
+            active.push(ctrl);
+            var timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, PROBE_TIMEOUT);
+            var t0 = performance.now();
+            function fail() { clearTimeout(timer); resolve(null); }
+            function ok(bytes) {
+              clearTimeout(timer);
+              var dt = Math.max(performance.now() - t0, 1);
+              if (bytes.length < 2 || bytes[0] !== 0x50 || bytes[1] !== 0x4B) { resolve(null); return; }
+              resolve({ idx: idx, mbps: (bytes.length / 1048576) / (dt / 1000) });
+            }
+            fetch(src.url, {
+              method: "GET",
+              headers: { Range: "bytes=0-" + (PROBE_BYTES - 1) },
+              cache: "no-store",
+              signal: ctrl.signal
+            }).then(function (res) {
+              if (!res.ok) { fail(); return; }
+              if (!res.body || !res.body.getReader) {
+                return res.arrayBuffer().then(function (buf) {
+                  ok(new Uint8Array(buf).subarray(0, PROBE_BYTES));
+                }, fail);
+              }
+              var reader = res.body.getReader();
+              var chunks = [];
+              var total = 0;
+              function done() {
+                var all = new Uint8Array(total);
+                var off = 0;
+                for (var i = 0; i < chunks.length; i++) { all.set(chunks[i], off); off += chunks[i].length; }
+                ok(all);
+              }
+              function pump() {
+                return reader.read().then(function (r) {
+                  if (r.done) { done(); return; }
+                  chunks.push(r.value);
+                  total += r.value.length;
+                  if (total >= PROBE_BYTES) {
+                    try {
+                      var cp = reader.cancel();
+                      if (cp && cp.catch) cp.catch(function () {});
+                    } catch (e) {}
+                    done();
+                    return;
+                  }
+                  return pump();
+                }, fail);
+              }
+              return pump();
+            }, fail);
+          }));
+        })(si);
+      }
+
+      Promise.all(jobs).then(function (results) {
+        if (finished) return;
+        finished = true;
+        abortAll();
+        if (manual) return; // 用户已手动换线，不覆盖
+        var best = null;
+        for (var i = 0; i < results.length; i++) {
+          var r = results[i];
+          if (r && (!best || r.mbps > best.mbps)) best = r;
+        }
+        if (best) {
+          use(best.idx, autoNote(best.idx, best.mbps));
+          saveCache(best.idx, best.mbps);
+        } else if (line) {
+          line.textContent = "下载线路：" + SOURCES[0].name + "（测速未完成，可手动换线）";
+        }
       });
     }
 
