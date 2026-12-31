@@ -1,7 +1,13 @@
 {
   "version": "1.20.1",
-  "apkUrl": "https://ghproxy.net/https://github.com/Camille-2010/OnDevice-Kit/releases/download/v1.20.1-202/OnDeviceKit-v1.20.1-202-release.apk",
+  "apkUrl": "https://github.com/Camille-2010/OnDevice-Kit/releases/download/v1.20.1-202/OnDeviceKit-v1.20.1-202-release.apk",
+  "apkUrls": [
+    "https://github.com/Camille-2010/OnDevice-Kit/releases/download/v1.20.1-202/OnDeviceKit-v1.20.1-202-release.apk",
+    "https://gh-proxy.com/https://github.com/Camille-2010/OnDevice-Kit/releases/download/v1.20.1-202/OnDeviceKit-v1.20.1-202-release.apk",
+    "https://gh-proxy.org/https://github.com/Camille-2010/OnDevice-Kit/releases/download/v1.20.1-202/OnDeviceKit-v1.20.1-202-release.apk",
+    "https://ghproxy.net/https://github.com/Camille-2010/OnDevice-Kit/releases/download/v1.20.1-202/OnDeviceKit-v1.20.1-202-release.apk"
+  ],
   "size": 127878588,
-  "notes": "OnDevice Kit v1.20.1 (202) · 公共加速线路",
+  "notes": "OnDevice Kit v1.20.1 (202) · 自动测速选择最快线路，下载后强制校验 SHA-256",
   "sha256": "017560208c70e3429d9cf1ce1d78fef05d1c36cc60f6acefb06845dad29cb97a"
 }
