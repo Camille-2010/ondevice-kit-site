@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://github.com https://ghproxy.net https://ghfast.top https://gh-proxy.com https://hub.gitmirror.com https://gh.llkk.cc https://release-assets.githubusercontent.com https://objects.githubusercontent.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://github.com https://ghproxy.net https://gh-proxy.com https://gh-proxy.org https://release-assets.githubusercontent.com https://objects.githubusercontent.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>OnDevice Kit — 装进手机里的 AI 工具箱</title>
 <link rel="icon" type="image/png" href="favicon.png">
@@ -36,6 +36,11 @@
 <meta name="twitter:description" content="开源的 Android 端侧 AI 工具箱，七类能力默认本地推理。">
 <meta name="twitter:image" content="https://ondevkit-10h3s3oe.maozi.io/assets/og-cover.jpg">
 <meta name="theme-color" content="#080b14">
+
+<!-- ============ 更新源机读信息（App「检查更新」直接读取，SHA-256 为下载后强制校验值） ============ -->
+<meta name="ondevice-kit:apk-version" content="1.20.1">
+<meta name="ondevice-kit:apk-sha256" content="017560208c70e3429d9cf1ce1d78fef05d1c36cc60f6acefb06845dad29cb97a">
+<meta name="ondevice-kit:apk-url" content="https://github.com/Camille-2010/OnDevice-Kit/releases/download/v1.20.1-202/OnDeviceKit-v1.20.1-202-release.apk">
 
 <!-- ============ 结构化数据 ============ -->
 <script type="application/ld+json">
@@ -102,7 +107,7 @@
 }
 </script>
 
-<link rel="stylesheet" href="styles.css?v=54">
+<link rel="stylesheet" href="styles.css?v=56">
 </head>
 <body>
 
@@ -155,7 +160,7 @@
       </div>
       <div class="dl-meta">
         <div class="dl-line-row">
-          <span class="dl-line-text" id="apkLine">下载线路：加速线路 · ghproxy.net</span>
+          <span class="dl-line-text" id="apkLine">下载线路：GitHub 官方直连</span>
           <button type="button" class="dl-switch" id="apkSwitch" hidden>换一条线路</button>
         </div>
         <div class="dl-sha-row">
@@ -1033,6 +1038,6 @@
 </div>
 <div class="qq-toast" id="qqToast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=54"></script>
+<script src="app.js?v=56"></script>
 </body>
 </html>
