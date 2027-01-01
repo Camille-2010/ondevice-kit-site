@@ -4,6 +4,13 @@
 (function () {
   "use strict";
 
+  var REDUCE_MOTION = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+  function anchorOffset() {
+    var n = document.getElementById("nav");
+    return (n ? n.offsetHeight : 78) + 2;
+  }
+
   /* ---------- 滚动进度 + 导航状态 ---------- */
   var progress = document.getElementById("progress");
   var nav = document.getElementById("nav");
@@ -56,8 +63,8 @@
     var t = targetForHash(hash);
     if (!t) return;
     revealIn(t);
-    var y = t.getBoundingClientRect().top + window.scrollY - 78;
-    if (smooth) {
+    var y = t.getBoundingClientRect().top + window.scrollY - anchorOffset();
+    if (smooth && !REDUCE_MOTION) {
       window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
     } else {
       // 精确定位：临时关掉 CSS 平滑滚动，否则 scrollTo 的目标坐标会被插值
@@ -79,7 +86,7 @@
       void document.body.offsetHeight;   // 强制 reflow
       var t = targetForHash(location.hash);
       if (t) {
-        var y = t.getBoundingClientRect().top + window.scrollY - 78;
+        var y = t.getBoundingClientRect().top + window.scrollY - anchorOffset();
         scrollToY(y);
       }
       tries++;
@@ -98,14 +105,25 @@
   /* ---------- 能力卡：只认手动点击，不随滚动自动展开 ---------- */
   var cards = document.querySelectorAll(".wcard");
   cards.forEach(function (c) {
-    c.addEventListener("click", function () {
-      c.classList.toggle("open");
+    function toggleCard() {
+      var open = c.classList.toggle("open");
+      c.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    c.setAttribute("tabindex", "0");
+    c.setAttribute("role", "button");
+    c.setAttribute("aria-expanded", "false");
+    c.addEventListener("click", toggleCard);
+    c.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      if (e.target !== c) return;
+      e.preventDefault();
+      toggleCard();
     });
   });
 
   /* ---------- 能力卡默认精简展示 ----------
-     创作组 8 张先显示，其余 14 张收在按钮后面。
-     这样手机上不用一进来就滑过 22 张卡；点按钮可随时全展开，
+     默认先显示前 6 张，其余 13 张收在按钮后面。
+     这样手机上不用一进来就滑过全部 19 张卡；点按钮可随时全展开，
      功能没有删，只是默认不铺满。 */
   var wallMore = document.getElementById("wallMore");
   if (wallMore) {
@@ -140,33 +158,28 @@
     if (c.querySelector(".w-flag")) c.classList.add("has-flag");
   });
 
-  /* ---------- 主题：跟随系统 + 手动切换（记住选择） ----------
-     默认不写 data-theme，跟着系统 prefers-color-scheme 走；
-     点小方格后写入 localStorage，刷新后仍保持用户的手动选择。 */
+  /* ---------- 主题：默认浅色 + 手动切换黑白暗色（记住选择） ----------
+     站点默认固定为纯黑白浅色主题，不再被系统深色偏好改写成深色；
+     只有用户主动点右上角按钮时才写入 data-theme="dark" 并记入 localStorage。 */
   (function () {
     var root = document.documentElement;
     var KEY = "odk-theme";
     var meta = document.querySelector('meta[name="theme-color"]');
     var toggle = document.getElementById("themeToggle");
 
-    function systemLight() {
-      return window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
-    }
     function isLight() {
-      var t = root.getAttribute("data-theme");
-      if (t === "light") return true;
-      if (t === "dark") return false;
-      return systemLight();
+      return root.getAttribute("data-theme") !== "dark";
     }
     function syncMeta() {
-      if (meta) meta.setAttribute("content", isLight() ? "#f5f7fc" : "#080b14");
+      if (meta) meta.setAttribute("content", isLight() ? "#e8e8e8" : "#222222");
     }
 
-    // 在首屏绘制前恢复用户选择，避免浅色系统下闪一下深色
+    // 恢复用户手动选择；没有记录时保持浅色
     try {
       var saved = localStorage.getItem(KEY);
       if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved);
-    } catch (e) { /* 隐私模式下 localStorage 不可用，忽略 */ }
+      else root.setAttribute("data-theme", "light");
+    } catch (e) { /* 隐私模式下 localStorage 不可用，保持 HTML 上的浅色 */ }
     syncMeta();
     root.classList.add("theme-ready");
 
@@ -177,16 +190,6 @@
         try { localStorage.setItem(KEY, next); } catch (e) { /* 忽略 */ }
         syncMeta();
       });
-    }
-
-    // 未手动指定时，系统主题变化要实时跟随
-    if (window.matchMedia) {
-      var mq = window.matchMedia("(prefers-color-scheme: light)");
-      var onChange = function () {
-        if (!root.getAttribute("data-theme")) syncMeta();
-      };
-      if (mq.addEventListener) mq.addEventListener("change", onChange);
-      else if (mq.addListener) mq.addListener(onChange);
     }
   })();
 
@@ -280,6 +283,8 @@
       }
     });
   });
+  // 默认首屏面板 p1 也要触发一次指标条动画（否则初次进入时进度条停在 0）
+  showPane("p1");
 
   /* ---------- 真机截图轮播 ---------- */
   var SHOTS = [
@@ -328,6 +333,7 @@
 
   function restartShotTimer() {
     if (shotTimer) clearInterval(shotTimer);
+    if (REDUCE_MOTION) return;
     shotTimer = setInterval(function () { showShot(shotIdx + 1); }, 6000);
   }
 
@@ -403,6 +409,8 @@
     row.appendChild(pre);
     row.appendChild(body);
     if (caret) {
+      // 先放一个空文本节点承载逐字输出，再放光标；否则 childNodes[0] 是光标元素，文字写不进去
+      body.appendChild(document.createTextNode(""));
       var c = document.createElement("span");
       c.className = "cursor";
       body.appendChild(c);
@@ -445,33 +453,31 @@
     entries.forEach(function (e) {
       if (e.isIntersecting && !termStarted) {
         termStarted = true;
+        if (REDUCE_MOTION) {
+          // 减少动态效果：一次性渲染全部演示行，不做逐字打字
+          SCRIPT.forEach(function (s) { termAdd(s.t === "cmd" ? "cmd" : "out", s.c, false); });
+          return;
+        }
         setTimeout(step, 260);
       }
     });
   }, { threshold: 0.3 });
   if (termSec) termObs.observe(termSec);
 
-  /* ---------- 数字滚动 ---------- */
+  /* ---------- 统计卡入场微动效 ----------
+     数字始终保留 HTML 中的真实值，不做「从 0 递增」，
+     避免预览/后台节流时 requestAnimationFrame 不执行而一直显示 0。 */
   var stats = document.querySelectorAll(".stat b");
-  var statObs = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (!e.isIntersecting) return;
-      var el = e.target;
-      var target = +el.textContent;
-      if (!target) { statObs.unobserve(el); return; }
-      var start = null;
-      function tick(ts) {
-        if (!start) start = ts;
-        var p = Math.min((ts - start) / 900, 1);
-        var eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = Math.round(target * eased);
-        if (p < 1) requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
-      statObs.unobserve(el);
-    });
-  }, { threshold: 0.6 });
-  stats.forEach(function (s) { statObs.observe(s); });
+  if (!REDUCE_MOTION && "IntersectionObserver" in window) {
+    var statObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add("stat-in");
+        statObs.unobserve(e.target);
+      });
+    }, { threshold: 0.6 });
+    stats.forEach(function (s) { statObs.observe(s); });
+  }
 
   /* ---------- 平滑锚点 ---------- */
   document.querySelectorAll('a[href^="#"]').forEach(function (a) {
