@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://github.com https://ghproxy.net https://gh-proxy.com https://gh-proxy.org https://release-assets.githubusercontent.com https://objects.githubusercontent.com; object-src 'none'; base-uri 'self'; form-action 'none'">
@@ -35,7 +35,7 @@
 <meta name="twitter:title" content="OnDevice Kit — 装进手机里的 AI 工具箱">
 <meta name="twitter:description" content="开源的 Android 端侧 AI 工具箱，七类能力默认本地推理。">
 <meta name="twitter:image" content="https://ondevkit-10h3s3oe.maozi.io/assets/og-cover.jpg">
-<meta name="theme-color" content="#080b14">
+<meta name="theme-color" content="#e8e8e8">
 
 <!-- ============ 更新源机读信息（App「检查更新」直接读取，SHA-256 为下载后强制校验值） ============ -->
 <meta name="ondevice-kit:apk-version" content="1.20.1">
@@ -107,7 +107,7 @@
 }
 </script>
 
-<link rel="stylesheet" href="styles.css?v=56">
+<link rel="stylesheet" href="styles.css?v=60.1">
 </head>
 <body>
 
@@ -199,7 +199,7 @@
     <!-- 创作 -->
     <div class="group-head reveal"><h4>创作</h4><span class="w-flag exp">本地非真克隆</span><i><span class="hint-full">点击卡片展开详细内容</span><span class="hint-mini">点击展开</span></i></div>
     <div class="wall reveal">
-      <article class="wcard" style="color:#3b82f6">
+      <article class="wcard">
         <div class="w-ico i3d"><img src="assets/icons3d/chat.png" alt="" loading="lazy"></div>
         <h4>对话</h4>
         <p>本地 GGUF 流式对话，多轮上下文、工具调用、Agent 循环、思考模式与推理强度分档。</p>
@@ -212,7 +212,7 @@
           <li>会话批量导出、分组管理（置顶 / 今天 / 本周…）</li>
         </ul></div></article>
 
-      <article class="wcard" style="color:#ec4899">
+      <article class="wcard">
         <div class="w-ico i3d"><img src="assets/icons3d/vision.png" alt="" loading="lazy"></div>
         <h4>图像识别</h4>
         <p>拍照选图识别、就图问答，视觉投影层独立管理，也可接云端视觉 API。</p>
@@ -224,7 +224,7 @@
           <li>多模态任务看门狗按媒体数量分级放宽，避免误杀</li>
         </ul></div></article>
 
-      <article class="wcard" style="color:#06b6d4">
+      <article class="wcard">
         <div class="w-ico i3d"><img src="assets/icons3d/imagegen.png" alt="" loading="lazy"></div>
         <h4>文生图</h4>
         <p>文生图、图生图、局部重绘三种模式，11 种采样器与 4 种调度器；本机除 sd.cpp 外还有 MNN 实验引擎，也能切云端出图。</p>
@@ -237,7 +237,7 @@
           <li>历史图库最多 30 张，支持多选与分享</li>
         </ul></div></article>
 
-      <article class="wcard" style="color:#f43f5e">
+      <article class="wcard">
         <div class="w-ico i3d"><img src="assets/icons3d/imageenhance.png" alt="" loading="lazy"></div>
         <h4>图像增强</h4>
         <p>超分放大、智能去噪、锐化、色彩增强、人像柔化，五种模式本地或云端。</p>
@@ -249,7 +249,7 @@
           <li>输出硬上限 3840px，支持 2× / 4× 倍率</li>
         </ul></div></article>
 
-      <article class="wcard" style="color:#8b5cf6">
+      <article class="wcard">
         <div class="w-ico i3d"><img class="tts-ico" src="assets/icons3d/tts.png" alt="" loading="lazy"></div>
         <h4>语音合成</h4>
         <p>三个神经引擎加系统引擎，多音色、流式播放、可静音合成供变声取中间音。</p>
@@ -263,7 +263,7 @@
           <li>相同文本再合成直接复用上次结果，可一键存进系统下载目录</li>
         </ul></div></article>
 
-      <article class="wcard" style="color:#10b981">
+      <article class="wcard">
         <div class="w-ico i3d"><img src="assets/icons3d/voice.png" alt="" loading="lazy"></div>
         <h4>音色转换</h4>
         <p>把一段声音换成目标音色做角色配音，可变调、可调检索比例。</p>
@@ -280,7 +280,7 @@
     <!-- 智能 -->
     <div class="group-head reveal"><h4>智能</h4><span>工具、搜索、推理调度与自动化</span><i><span class="hint-full">点击卡片展开详细内容</span><span class="hint-mini">点击展开</span></i></div>
     <div class="wall reveal">
-      <article class="wcard" style="color:#a855f7">
+      <article class="wcard">
         <div class="w-ico i3d"><svg viewBox="0 0 24 24" fill="none">
 <path d="M11.9995 11.9997H12.0095M15.535 15.5352C10.8488 20.2215 5.46685 22.4376 3.51423 20.4849C1.56161 18.5323 3.77769 13.1504 8.46398 8.46412C13.1503 3.77783 18.5322 1.56175 20.4848 3.51437C22.4374 5.46699 20.2213 10.8489 15.535 15.5352ZM15.535 8.46394C20.2213 13.1502 22.4374 18.5321 20.4848 20.4848C18.5321 22.4374 13.1502 20.2213 8.46394 15.535C3.77765 10.8487 1.56157 5.46681 3.51419 3.51419C5.46681 1.56157 10.8487 3.77765 15.535 8.46394ZM12.4995 11.9997C12.4995 12.2758 12.2757 12.4997 11.9995 12.4997C11.7234 12.4997 11.4995 12.2758 11.4995 11.9997C11.4995 11.7235 11.7234 11.4997 11.9995 11.4997C12.2757 11.4997 12.4995 11.7235 12.4995 11.9997Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
@@ -295,7 +295,7 @@
           <li>计算器禁用成员访问，堵住沙箱逃逸构造</li>
         </ul></div></article>
 
-      <article class="wcard" style="color:#22d3ee">
+      <article class="wcard">
         <div class="w-ico i3d"><svg viewBox="0 0 24 24" fill="none">
 <path d="M21 21L16.65 16.65M19 11C19 15.4183 15.4183 19 11 19C6.58172 19 3 15.4183 3 11C3 6.58172 6.58172 3 11 3C15.4183 3 19 6.58172 19 11Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
@@ -310,7 +310,7 @@
           <li>搜索页原文用带随机标记的信封包裹，防间接提示注入</li>
         </ul></div></article>
 
-      <article class="wcard" style="color:#818cf8">
+      <article class="wcard">
         <div class="w-ico i3d"><svg viewBox="0 0 24 24" fill="none">
 <path d="M7 2.5H3.83333C3.36662 2.5 3.13327 2.5 2.95501 2.59083C2.79821 2.67072 2.67072 2.79821 2.59083 2.95501C2.5 3.13327 2.5 3.36662 2.5 3.83333V7C2.5 7.46671 2.5 7.70007 2.59083 7.87833C2.67072 8.03513 2.79821 8.16261 2.95501 8.24251C3.13327 8.33333 3.36662 8.33333 3.83333 8.33333H7C7.46671 8.33333 7.70007 8.33333 7.87833 8.24251C8.03513 8.16261 8.16261 8.03513 8.24251 7.87833C8.33333 7.70007 8.33333 7.46671 8.33333 7V3.83333C8.33333 3.36662 8.33333 3.13327 8.24251 2.95501C8.16261 2.79821 8.03513 2.67072 7.87833 2.59083C7.70007 2.5 7.46671 2.5 7 2.5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M16.1667 2.5H13C12.5333 2.5 12.2999 2.5 12.1217 2.59083C11.9649 2.67072 11.8374 2.79821 11.7575 2.95501C11.6667 3.13327 11.6667 3.36662 11.6667 3.83333V7C11.6667 7.46671 11.6667 7.70007 11.7575 7.87833C11.8374 8.03513 11.9649 8.16261 12.1217 8.24251C12.2999 8.33333 12.5333 8.33333 13 8.33333H16.1667C16.6334 8.33333 16.8667 8.33333 17.045 8.24251C17.2018 8.16261 17.3293 8.03513 17.4092 7.87833C17.5 7.70007 17.5 7.46671 17.5 7V3.83333C17.5 3.36662 17.5 3.13327 17.4092 2.95501C17.3293 2.79821 17.2018 2.67072 17.045 2.59083C16.8667 2.5 16.6334 2.5 16.1667 2.5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -329,7 +329,7 @@
           <li>三重门禁：总闸 + 已读免责 + 无障碍权限与密钥，缺一不可</li>
         </ul></div></article>
 
-      <article class="wcard" style="color:#4ade80">
+      <article class="wcard">
         <div class="w-ico i3d"><svg viewBox="0 0 24 24" fill="none">
 <path d="M16 18L22 12L16 6M8 6L2 12L8 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
@@ -345,7 +345,7 @@
           <li>实测通过：python3 安装运行、网络出访</li>
         </ul></div></article>
 
-      <article class="wcard" style="color:#f472b6">
+      <article class="wcard">
         <div class="w-ico i3d"><svg viewBox="0 0 24 24" fill="none">
 <path d="M17.7453 16C18.5362 14.8661 19 13.4872 19 12C19 11.4851 18.9444 10.9832 18.8389 10.5M6.25469 16C5.46381 14.8662 5 13.4872 5 12C5 8.13401 8.13401 5 12 5C12.4221 5 12.8355 5.03737 13.2371 5.10897M16.4999 7.5L11.9999 12M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12ZM13 12C13 12.5523 12.5523 13 12 13C11.4477 13 11 12.5523 11 12C11 11.4477 11.4477 11 12 11C12.5523 11 13 11.4477 13 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
@@ -361,7 +361,7 @@
           <li>规则可在线更新，也可离线内置运行</li>
         </ul></div></article>
 
-      <article class="wcard" style="color:#a3e635">
+      <article class="wcard">
         <div class="w-ico i3d"><svg viewBox="0 0 24 24" fill="none">
 <path d="M9 2V4M15 2V4M9 20V22M15 20V22M20 9H22M20 14H22M2 9H4M2 14H4M8.8 20H15.2C16.8802 20 17.7202 20 18.362 19.673C18.9265 19.3854 19.3854 18.9265 19.673 18.362C20 17.7202 20 16.8802 20 15.2V8.8C20 7.11984 20 6.27976 19.673 5.63803C19.3854 5.07354 18.9265 4.6146 18.362 4.32698C17.7202 4 16.8802 4 15.2 4H8.8C7.11984 4 6.27976 4 5.63803 4.32698C5.07354 4.6146 4.6146 5.07354 4.32698 5.63803C4 6.27976 4 7.11984 4 8.8V15.2C4 16.8802 4 17.7202 4.32698 18.362C4.6146 18.9265 5.07354 19.3854 5.63803 19.673C6.27976 20 7.11984 20 8.8 20ZM10.6 15H13.4C13.9601 15 14.2401 15 14.454 14.891C14.6422 14.7951 14.7951 14.6422 14.891 14.454C15 14.2401 15 13.9601 15 13.4V10.6C15 10.0399 15 9.75992 14.891 9.54601C14.7951 9.35785 14.6422 9.20487 14.454 9.10899C14.2401 9 13.9601 9 13.4 9H10.6C10.0399 9 9.75992 9 9.54601 9.10899C9.35785 9.20487 9.20487 9.35785 9.10899 9.54601C9 9.75992 9 10.0399 9 10.6V13.4C9 13.9601 9 14.2401 9.10899 14.454C9.20487 14.6422 9.35785 14.7951 9.54601 14.891C9.75992 15 10.0399 15 10.6 15Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
@@ -377,7 +377,7 @@
           <li>后台释放延迟 30 秒，避免开相册选图时反复重载</li>
         </ul></div></article>
 
-      <article class="wcard" style="color:#facc15">
+      <article class="wcard">
         <div class="w-ico i3d"><img src="assets/icons3d/diskinfer.png" alt="" loading="lazy"></div>
         <h4>磁盘推理</h4>
         <p>权重常驻磁盘、按张量随用随读，内存装不下的大模型也能在手机上运行。实验能力，可用状态会在界面标注。</p>
@@ -394,7 +394,7 @@
     <!-- 生态 -->
     <div class="group-head reveal"><h4>生态</h4><span>外部接入、账号同步与模型管理</span><i><span class="hint-full">点击卡片展开详细内容</span><span class="hint-mini">点击展开</span></i></div>
     <div class="wall reveal">
-      <article class="wcard" style="color:#818cf8">
+      <article class="wcard">
         <div class="w-ico i3d"><img src="assets/icons3d/modeldock.png" alt="" loading="lazy"></div>
         <h4>模型扩展坞</h4>
         <p>六家云端引擎统一路由，密钥存本机。可接管主聊天，也可独立开一个。</p>
@@ -409,7 +409,7 @@
           <li>登录后统计跨设备汇总，多设备按最大值合并不重复计数，可导出报告</li>
         </ul></div></article>
 
-      <article class="wcard" style="color:#64748b">
+      <article class="wcard">
         <div class="w-ico i3d"><svg viewBox="0 0 24 24" fill="none">
 <path d="M6.5 19C4.01472 19 2 16.9853 2 14.5C2 12.1564 3.79151 10.2313 6.07974 10.0194C6.54781 7.17213 9.02024 5 12 5C14.9798 5 17.4522 7.17213 17.9203 10.0194C20.2085 10.2313 22 12.1564 22 14.5C22 16.9853 19.9853 19 17.5 19C13.1102 19 10.3433 19 6.5 19Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
@@ -424,7 +424,7 @@
           <li>连接测试与模型清单拉取</li>
         </ul></div></article>
 
-      <article class="wcard" style="color:#38bdf8">
+      <article class="wcard">
         <div class="w-ico i3d"><svg viewBox="0 0 24 24" fill="none">
 <path d="M21 9L21 3M21 3H15M21 3L13 11M10 5H7.8C6.11984 5 5.27976 5 4.63803 5.32698C4.07354 5.6146 3.6146 6.07354 3.32698 6.63803C3 7.27976 3 8.11984 3 9.8V16.2C3 17.8802 3 18.7202 3.32698 19.362C3.6146 19.9265 4.07354 20.3854 4.63803 20.673C5.27976 21 6.11984 21 7.8 21H14.2C15.8802 21 16.7202 21 17.362 20.673C17.9265 20.3854 18.3854 19.9265 18.673 19.362C19 18.7202 19 17.8802 19 16.2V14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
@@ -439,7 +439,7 @@
           <li>请求状态持久化，冷启动热启动都能接住</li>
         </ul></div></article>
 
-      <article class="wcard" style="color:#34d399">
+      <article class="wcard">
         <div class="w-ico i3d"><svg viewBox="0 0 24 24" fill="none">
 <path d="M20 21C20 19.6044 20 18.9067 19.8278 18.3389C19.44 17.0605 18.4395 16.06 17.1611 15.6722C16.5933 15.5 15.8956 15.5 14.5 15.5H9.5C8.10444 15.5 7.40665 15.5 6.83886 15.6722C5.56045 16.06 4.56004 17.0605 4.17224 18.3389C4 18.9067 4 19.6044 4 21M16.5 7.5C16.5 9.98528 14.4853 12 12 12C9.51472 12 7.5 9.98528 7.5 7.5C7.5 5.01472 9.51472 3 12 3C14.4853 3 16.5 5.01472 16.5 7.5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg></div>
@@ -454,7 +454,7 @@
           <li>原生模块探测放在加载 SDK 之前，旧安装包也不会因此启动崩溃</li>
         </ul></div></article>
 
-      <article class="wcard" style="color:#94a3b8">
+      <article class="wcard">
         <div class="w-ico i3d"><img src="assets/icons3d/models.png" alt="" loading="lazy"></div>
         <h4>模型管理</h4>
         <p>导入、下载、卸载、量化识别一体。下载管理页把七类模型收在一处。</p>
@@ -467,7 +467,7 @@
           <li>Android 支持暂停与恢复下载，冷启动自动恢复任务</li>
         </ul></div></article>
 
-      <article class="wcard" style="color:#fb923c">
+      <article class="wcard">
         <div class="w-ico i3d"><svg viewBox="0 0 24 24" fill="none">
 <path d="M17 10V8C17 5.23858 14.7614 3 12 3C9.23858 3 7 5.23858 7 8V10M12 14.5V16.5M8.8 21H15.2C16.8802 21 17.7202 21 18.362 20.673C18.9265 20.3854 19.3854 19.9265 19.673 19.362C20 18.7202 20 17.8802 20 16.2V14.8C20 13.1198 20 12.2798 19.673 11.638C19.3854 11.0735 18.9265 10.6146 18.362 10.327C17.7202 10 16.8802 10 15.2 10H8.8C7.11984 10 6.27976 10 5.63803 10.327C5.07354 10.6146 4.6146 11.0735 4.32698 11.638C4 12.2798 4 13.1198 4 14.8V16.2C4 17.8802 4 18.7202 4.32698 19.362C4.6146 19.9265 5.07354 20.3854 5.63803 20.673C6.27976 21 7.11984 21 8.8 21Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
@@ -570,9 +570,9 @@
       <div class="group-head reveal"><h4>Linux 沙箱</h4><span>免 root 权限，运行于 App 私有目录，专为智能体提供安全隔离的本地脚本执行环境。</span></div>
       <div class="terminal reveal">
         <div class="term-bar">
-          <span class="term-dot" style="background:#ff5f57"></span>
-          <span class="term-dot" style="background:#febc2e"></span>
-          <span class="term-dot" style="background:#28c840"></span>
+          <span class="term-dot"></span>
+          <span class="term-dot"></span>
+          <span class="term-dot"></span>
           <span>OnDevice Kit · proot · Alpine Linux · aarch64</span>
         </div>
         <div class="term-body" id="termBody"></div>
@@ -615,32 +615,32 @@
     <div class="group-head reveal"><h4>模型扩展坞</h4><span>六家云端引擎，给智能体当后援大脑</span></div>
     <div class="eng-table reveal">
       <div class="eng">
-        <span class="eng-name"><i class="eng-dot" style="background:#4ade80"></i>智谱 AI</span>
+        <span class="eng-name"><i class="eng-dot"></i>智谱 AI</span>
         <span class="eng-desc">GLM-4-Flash 等 10 个模型 · 限额内免费 · 上下文 24K</span>
         <span class="eng-quota free">限额内免费</span>
       </div>
       <div class="eng">
-        <span class="eng-name"><i class="eng-dot" style="background:#4ade80"></i>阿里云</span>
+        <span class="eng-name"><i class="eng-dot"></i>阿里云</span>
         <span class="eng-desc">通义千问 Turbo / Plus / Max / QwQ-Plus 等 11 个 · 限额内免费</span>
         <span class="eng-quota free">限额内免费</span>
       </div>
       <div class="eng">
-        <span class="eng-name"><i class="eng-dot" style="background:#fbbf24"></i>DeepSeek</span>
+        <span class="eng-name"><i class="eng-dot"></i>DeepSeek</span>
         <span class="eng-desc">Chat V3 与 Reasoner R1 · 深度思考档位</span>
         <span class="eng-quota trial">新用户福利</span>
       </div>
       <div class="eng">
-        <span class="eng-name"><i class="eng-dot" style="background:#fbbf24"></i>Moonshot</span>
+        <span class="eng-name"><i class="eng-dot"></i>Moonshot</span>
         <span class="eng-desc">Kimi K3.1 Pro 等 4 个 · 上下文 32K</span>
         <span class="eng-quota trial">新用户福利</span>
       </div>
       <div class="eng">
-        <span class="eng-name"><i class="eng-dot" style="background:#f87171"></i>Groq</span>
+        <span class="eng-name"><i class="eng-dot"></i>Groq</span>
         <span class="eng-desc">Llama 3.3 70B 等 7 个 · 推理响应快</span>
         <span class="eng-quota net">需解决网络</span>
       </div>
       <div class="eng">
-        <span class="eng-name"><i class="eng-dot" style="background:#f87171"></i>Google</span>
+        <span class="eng-name"><i class="eng-dot"></i>Google</span>
         <span class="eng-desc">Gemini 2.5 Flash / Pro 等 3 个 · 上下文 60K</span>
         <span class="eng-quota net">需解决网络</span>
       </div>
@@ -660,27 +660,27 @@
     <div class="group-head reveal"><h4>内置引导角色</h4><span>开箱即用，各配三档模型</span></div>
     <div class="pals reveal">
       <div class="pal">
-        <div class="pal-av" style="background:linear-gradient(135deg,#0E0D0C,#FAFAFA)">Pi</div>
+        <div class="pal-av">Pi</div>
         <h5>Pip</h5><p>通用对话助理</p>
         <div class="pal-chips"><span>通用</span><span>1.2B–4B</span></div>
       </div>
       <div class="pal">
-        <div class="pal-av" style="background:linear-gradient(135deg,#0F3D5E,#7BB9D7)">Co</div>
+        <div class="pal-av">Co</div>
         <h5>Codie</h5><p>口袋结对编程，代码问答与调试</p>
         <div class="pal-chips"><span>编程</span><span>0.5B–4B</span></div>
       </div>
       <div class="pal">
-        <div class="pal-av" style="background:linear-gradient(135deg,#3B2E0E,#E8C97B)">Sa</div>
+        <div class="pal-av">Sa</div>
         <h5>Sage</h5><p>耐心导师，讲解复杂概念</p>
         <div class="pal-chips"><span>学习</span><span>1.2B–4B</span></div>
       </div>
       <div class="pal">
-        <div class="pal-av" style="background:linear-gradient(135deg,#3B0E5E,#C99BE0)">Ec</div>
+        <div class="pal-av">Ec</div>
         <h5>Echo</h5><p>角色扮演伙伴，擅长设定与氛围</p>
         <div class="pal-chips"><span>角色扮演</span><span>1B–4B</span></div>
       </div>
     </div>
-    <p style="margin-top:18px;font-size:13.5px" class="reveal">
+    <p class="reveal">
       每个角色都带系统提示词、模型引用与推荐提示词，可以改写。
     </p>
 
@@ -723,15 +723,15 @@
           <div class="meter">
             <div class="meter-row">
               <div class="meter-head"><span>共享 BERT（所有音色共用）</span><b>1.2 GB</b></div>
-              <div class="meter-track"><div class="meter-fill" data-w="100" style="background:linear-gradient(90deg,#f43f5e,#fb7185)"></div></div>
+              <div class="meter-track"><div class="meter-fill" data-w="100"></div></div>
             </div>
             <div class="meter-row">
               <div class="meter-head"><span>单个音色权重</span><b>约 800 MB</b></div>
-              <div class="meter-track"><div class="meter-fill" data-w="66" style="background:linear-gradient(90deg,#8b5cf6,#c084fc)"></div></div>
+              <div class="meter-track"><div class="meter-fill" data-w="66"></div></div>
             </div>
             <div class="meter-row">
               <div class="meter-head"><span>角色包（预计算特征）</span><b>几百 KB</b></div>
-              <div class="meter-track"><div class="meter-fill" data-w="4" style="background:linear-gradient(90deg,#10b981,#4ade80)"></div></div>
+              <div class="meter-track"><div class="meter-fill" data-w="4"></div></div>
             </div>
           </div>
         </div>
@@ -803,11 +803,11 @@
           <div class="meter">
             <div class="meter-row">
               <div class="meter-head"><span>整图一次性推理</span><b>峰值 ≈ 2.4 GB</b></div>
-              <div class="meter-track"><div class="meter-fill" data-w="96" style="background:linear-gradient(90deg,#f43f5e,#f59e0b)"></div></div>
+              <div class="meter-track"><div class="meter-fill" data-w="96"></div></div>
             </div>
             <div class="meter-row">
               <div class="meter-head"><span>分块推理（tile）</span><b>峰值 ≈ 0.4 GB</b></div>
-              <div class="meter-track"><div class="meter-fill" data-w="17" style="background:linear-gradient(90deg,#10b981,#34d399)"></div></div>
+              <div class="meter-track"><div class="meter-fill" data-w="17"></div></div>
             </div>
           </div>
         </div>
@@ -823,7 +823,7 @@
   <span class="cm">// 未就绪就不提供这个能力</span>
   <span class="k">return</span> actions.<span class="k">filter</span>(a =&gt; a !== <span class="s">'shell'</span>);
 }</div>
-          <div class="guards" style="margin-top:20px">
+          <div class="guards">
             <div class="guard">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 4v16"/></svg>
               <div><b>免 root</b><span>用户态 chroot，不修改系统分区。</span></div>
@@ -895,32 +895,32 @@
       <div>
         <div class="eyebrow">获取</div>
         <h2>安装与获取资源</h2>
-        <p style="margin-top:16px">登录账号后可以存放、同步云端KPI</p>
+        <p>登录账号后可以存放、同步云端KPI</p>
         <div class="dl-list">
           <div class="dl-item">
             <span class="di-ico i3d"><svg viewBox="0 0 24 24" fill="none">
-<path d="M8.4 3H4.6C4.03995 3 3.75992 3 3.54601 3.10899C3.35785 3.20487 3.20487 3.35785 3.10899 3.54601C3 3.75992 3 4.03995 3 4.6V8.4C3 8.96005 3 9.24008 3.10899 9.45399C3.20487 9.64215 3.35785 9.79513 3.54601 9.89101C3.75992 10 4.03995 10 4.6 10H8.4C8.96005 10 9.24008 10 9.45399 9.89101C9.64215 9.79513 9.79513 9.64215 9.89101 9.45399C10 9.24008 10 8.96005 10 8.4V4.6C10 4.03995 10 3.75992 9.89101 3.54601C9.79513 3.35785 9.64215 3.20487 9.45399 3.10899C9.24008 3 8.96005 3 8.4 3Z" stroke="#243044" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M19.4 3H15.6C15.0399 3 14.7599 3 14.546 3.10899C14.3578 3.20487 14.2049 3.35785 14.109 3.54601C14 3.75992 14 4.03995 14 4.6V8.4C14 8.96005 14 9.24008 14.109 9.45399C14.2049 9.64215 14.3578 9.79513 14.546 9.89101C14.7599 10 15.0399 10 15.6 10H19.4C19.9601 10 20.2401 10 20.454 9.89101C20.6422 9.79513 20.7951 9.64215 20.891 9.45399C21 9.24008 21 8.96005 21 8.4V4.6C21 4.03995 21 3.75992 20.891 3.54601C20.7951 3.35785 20.6422 3.20487 20.454 3.10899C20.2401 3 19.9601 3 19.4 3Z" stroke="#243044" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M19.4 14H15.6C15.0399 14 14.7599 14 14.546 14.109C14.3578 14.2049 14.2049 14.3578 14.109 14.546C14 14.7599 14 15.0399 14 15.6V19.4C14 19.9601 14 20.2401 14.109 20.454C14.2049 20.6422 14.3578 20.7951 14.546 20.891C14.7599 21 15.0399 21 15.6 21H19.4C19.9601 21 20.2401 21 20.454 20.891C20.6422 20.7951 20.7951 20.6422 20.891 20.454C21 20.2401 21 19.9601 21 19.4V15.6C21 15.0399 21 14.7599 20.891 14.546C20.7951 14.3578 20.6422 14.2049 20.454 14.109C20.2401 14 19.9601 14 19.4 14Z" stroke="#243044" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M8.4 14H4.6C4.03995 14 3.75992 14 3.54601 14.109C3.35785 14.2049 3.20487 14.3578 3.10899 14.546C3 14.7599 3 15.0399 3 15.6V19.4C3 19.9601 3 20.2401 3.10899 20.454C3.20487 20.6422 3.35785 20.7951 3.54601 20.891C3.75992 21 4.03995 21 4.6 21H8.4C8.96005 21 9.24008 21 9.45399 20.891C9.64215 20.7951 9.79513 20.6422 9.89101 20.454C10 20.2401 10 19.9601 10 19.4V15.6C10 15.0399 10 14.7599 9.89101 14.546C9.79513 14.3578 9.64215 14.2049 9.45399 14.109C9.24008 14 8.96005 14 8.4 14Z" stroke="#243044" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8.4 3H4.6C4.03995 3 3.75992 3 3.54601 3.10899C3.35785 3.20487 3.20487 3.35785 3.10899 3.54601C3 3.75992 3 4.03995 3 4.6V8.4C3 8.96005 3 9.24008 3.10899 9.45399C3.20487 9.64215 3.35785 9.79513 3.54601 9.89101C3.75992 10 4.03995 10 4.6 10H8.4C8.96005 10 9.24008 10 9.45399 9.89101C9.64215 9.79513 9.79513 9.64215 9.89101 9.45399C10 9.24008 10 8.96005 10 8.4V4.6C10 4.03995 10 3.75992 9.89101 3.54601C9.79513 3.35785 9.64215 3.20487 9.45399 3.10899C9.24008 3 8.96005 3 8.4 3Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M19.4 3H15.6C15.0399 3 14.7599 3 14.546 3.10899C14.3578 3.20487 14.2049 3.35785 14.109 3.54601C14 3.75992 14 4.03995 14 4.6V8.4C14 8.96005 14 9.24008 14.109 9.45399C14.2049 9.64215 14.3578 9.79513 14.546 9.89101C14.7599 10 15.0399 10 15.6 10H19.4C19.9601 10 20.2401 10 20.454 9.89101C20.6422 9.79513 20.7951 9.64215 20.891 9.45399C21 9.24008 21 8.96005 21 8.4V4.6C21 4.03995 21 3.75992 20.891 3.54601C20.7951 3.35785 20.6422 3.20487 20.454 3.10899C20.2401 3 19.9601 3 19.4 3Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M19.4 14H15.6C15.0399 14 14.7599 14 14.546 14.109C14.3578 14.2049 14.2049 14.3578 14.109 14.546C14 14.7599 14 15.0399 14 15.6V19.4C14 19.9601 14 20.2401 14.109 20.454C14.2049 20.6422 14.3578 20.7951 14.546 20.891C14.7599 21 15.0399 21 15.6 21H19.4C19.9601 21 20.2401 21 20.454 20.891C20.6422 20.7951 20.7951 20.6422 20.891 20.454C21 20.2401 21 19.9601 21 19.4V15.6C21 15.0399 21 14.7599 20.891 14.546C20.7951 14.3578 20.6422 14.2049 20.454 14.109C20.2401 14 19.9601 14 19.4 14Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8.4 14H4.6C4.03995 14 3.75992 14 3.54601 14.109C3.35785 14.2049 3.20487 14.3578 3.10899 14.546C3 14.7599 3 15.0399 3 15.6V19.4C3 19.9601 3 20.2401 3.10899 20.454C3.20487 20.6422 3.35785 20.7951 3.54601 20.891C3.75992 21 4.03995 21 4.6 21H8.4C8.96005 21 9.24008 21 9.45399 20.891C9.64215 20.7951 9.79513 20.6422 9.89101 20.454C10 20.2401 10 19.9601 10 19.4V15.6C10 15.0399 10 14.7599 9.89101 14.546C9.79513 14.3578 9.64215 14.2049 9.45399 14.109C9.24008 14 8.96005 14 8.4 14Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg></span>
             <div><b>模型来源</b><span><a href="https://huggingface.co/" target="_blank" rel="noopener noreferrer">Hugging Face</a> / <a href="https://modelscope.cn/" target="_blank" rel="noopener noreferrer">魔搭国内源</a> / 本地文件导入</span></div>
           </div>
           <div class="dl-item">
-            <span class="di-ico i3d"><svg viewBox="0 0 24 24" fill="none" stroke="#243044" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></span>
+            <span class="di-ico i3d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></span>
             <div><b>开源仓库</b><span><a href="https://github.com/Camille-2010/OnDevice-Kit" target="_blank" rel="noopener noreferrer">github.com/Camille-2010/OnDevice-Kit</a></span></div>
           </div>
         </div>
       </div>
 
       <div>
-        <div class="glass" style="padding:26px">
+        <div class="glass">
           <div class="credit-title">致谢与许可</div>
-          <p style="font-size:14px;line-height:2">
+          <p>
             在 PocketPal AI（MIT）基础上二次开发，继承 MIT 许可。<br>
             致谢：llama.cpp · llama.rn · ONNX Runtime · react-native-speech · stable-diffusion.cpp · Iconoir
           </p>
-          <p style="font-size:13px;line-height:1.9;color:var(--ink-3);margin-top:14px">
+          <p>
             整体页面设计灵感来自 <a href="https://bavoice.klicn.com/" target="_blank" rel="noopener noreferrer">BAVoice</a>，也在此向它的设计者致以谢意。
           </p>
         </div>
@@ -988,7 +988,7 @@
 <footer class="foot">
   <div class="wrap foot-in">
     <div class="foot-brand">
-      <div class="nav-logo" style="margin-bottom:10px">
+      <div class="nav-logo">
         <img src="assets/icons3d/app-icon.png" alt="OnDevice Kit" class="brand-mark">
         <span>OnDevice Kit</span>
       </div>
@@ -1038,6 +1038,6 @@
 </div>
 <div class="qq-toast" id="qqToast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=56"></script>
+<script src="app.js?v=60.1"></script>
 </body>
 </html>
